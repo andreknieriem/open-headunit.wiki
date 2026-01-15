@@ -64,6 +64,16 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Options:** 30 FPS, 60 FPS
     *   **Description:** Limits the frame rate of the video stream. 30 FPS is standard and more stable on slower WiFi. 60 FPS provides smoother motion but requires a stable, high-bandwidth connection (5GHz WiFi recommended).
 
+## Audio Settings
+
+*   **Enable Audio Sink**
+    *   **Type:** Toggle (Default: On)
+    *   **Description:** If enabled, the Head Unit advertises itself as an audio sink (speaker). Android Auto will route audio (Music, Navigation, Calls) to the Head Unit. Disable this if you want the phone to handle audio output directly (e.g., via Bluetooth to the car speakers).
+
+*   **Use AAC Audio**
+    *   **Type:** Toggle (Default: Off)
+    *   **Description:** (Experimental) Requests AAC compressed audio instead of uncompressed PCM. This can reduce WiFi bandwidth usage but requires compatible decoding on the Head Unit. Currently, the decoder implementation is work-in-progress.
+
 ## Debug Settings
 
 *   **Debug Mode**
