@@ -1,1 +1,14 @@
-Welcome to the headunit-revived wiki!
+# Welcome to HeadUnit Revived
+
+HeadUnit Revived is an open-source Android Auto head unit emulator for Android.
+
+## Documentation
+
+*   **[Installation & Setup](Wireless)**: Learn how to connect wirelessly or via USB.
+*   **[Settings Guide](Settings)**: Detailed explanation of every configuration option.
+*   **[Troubleshooting](Troubleshooting)**: Solutions for black screens, connection drops, and other common issues.
+*   **[FAQ](FAQ)**: Frequently Asked Questions.
+
+## About the Project
+
+This project is a revival and modernization of the classic Headunit app, aiming to support modern Android versions, wireless Android Auto, and improved hardware compatibility.
