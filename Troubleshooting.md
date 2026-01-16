@@ -30,6 +30,19 @@ The connection is established (audio works), but the screen remains black.
     3.  Repair Bluetooth and try again.
 *   **Check:** Verify that your Head Unit is creating a **5GHz Hotspot** (preferred). 2.4GHz often causes connection instability.
 
+## Self-Mode (on the same device)
+
+### Self-Mode fails without Internet
+If you disable WiFi and Mobile Data, the automatic "Self-Mode" might fail to start or disconnect immediately.
+*   **Cause:** Android Auto's wireless startup process often requires an active network interface or internet check to initialize.
+*   **Manual Workaround:**
+    1.  Open Android Auto settings on your phone.
+    2.  Enable Developer Settings (tap version 10 times).
+    3.  In the top-right menu, select **Start Headunit Server**.
+    4.  Go to HeadUnit Revived -> WiFi menu.
+    5.  Select **127.0.0.1** (Localhost) to connect.
+    This bypasses the automatic startup logic and works reliably even without internet.
+
 ## Audio Issues
 
 ### No Audio
