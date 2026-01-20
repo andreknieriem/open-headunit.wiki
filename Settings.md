@@ -38,10 +38,11 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Description:** If enabled, the projection screen will hide the Android status bar and navigation bar (Immersive Mode) to maximize screen real estate.
 
 *   **View Mode**
-    *   **Options:** SurfaceView, TextureView
+    *   **Options:** SurfaceView, TextureView, GLES20
     *   **Description:** Selects the Android View type used for rendering the video stream.
         *   **SurfaceView:** Generally more performant and battery-efficient. Recommended for most devices.
         *   **TextureView:** Supports alpha (transparency) and complex animations better but might have slightly higher overhead. Use this if SurfaceView causes layout issues or glitches.
+        *   **GLES20:** Uses OpenGL ES 2.0 for rendering. Recommended for older Head Units (Android 8.1 or older) where standard views produce black screens, artifacts, or scaling issues.
 
 ## Video Settings
 
@@ -79,6 +80,14 @@ This page describes the various configuration options available in the HeadUnit 
 *   **Debug Mode**
     *   **Type:** Toggle
     *   **Description:** Enables verbose logging to Logcat. Useful for troubleshooting connection issues or crashes.
+
+*   **Export Logs**
+    *   **Action:** Button
+    *   **Description:** Captures the current application logs and saves them to a file in the app's external data folder. You can then share this file via email/bluetooth or save it locally for debugging.
+
+*   **Use Native SSL**
+    *   **Type:** Toggle
+    *   **Description:** Uses the native OpenSSL library (via JNI) for encryption/decryption instead of the Java SSLEngine. This is significantly faster on older devices (e.g. Rockchip/Mediatek head units) and can prevent audio stuttering or connection lag. Requires a restart.
 
 *   **Bluetooth Address**
     *   **Input:** MAC Address (XX:XX:XX:XX:XX:XX)

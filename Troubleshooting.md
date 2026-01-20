@@ -11,8 +11,9 @@ The connection is established (audio works), but the screen remains black.
 *   **Solution 2:** If Legacy Mode fails, enable **Force Software Decoding**. This bypasses the hardware decoder entirely. **Warning:** This uses significant CPU power and may cause the device to heat up or lag.
 *   **Solution 3:** Try changing the **Video Codec** setting from "Auto" to "H.264".
 
-### Distorted Video / Green Artifacts
-*   **Solution:** Change the **Resolution** in **Settings -> Graphic**. Some devices struggle with non-standard resolutions. Try 800x480 or 1280x720.
+### Distorted Video / Green Artifacts / Pixelation
+*   **Solution 1:** Change the **View Mode** in **Settings -> Graphic** to **GLES20**. This uses a different rendering method that handles scaling and color formats better on older hardware (Rockchip/Mediatek).
+*   **Solution 2:** Change the **Resolution** in **Settings -> Graphic**. Some devices struggle with non-standard resolutions. Try 800x480 or 1280x720.
 
 ### Navigation Bar Overlapping Content
 *   **Solution:** Ensure **Start in Fullscreen Mode** is enabled. This hides the system bars and allows the projection to use the full screen. If the navigation bar reappears and covers the content, try swiping it away or toggling the app to the background and back.
@@ -49,7 +50,8 @@ If you disable WiFi and Mobile Data, the automatic "Self-Mode" might fail to sta
 *   **Solution:** Check the volume levels on both the Head Unit and the Phone. Android Auto has separate volume channels for Media, Navigation, and Voice Assistant.
 
 ### Audio Stuttering
-*   **Solution:** Increase the buffer size (not yet configurable in UI, check future updates) or lower the video resolution/FPS to free up CPU resources. Using **Software Decoding** can also cause audio stuttering if the CPU is overloaded.
+*   **Solution 1:** Enable **Use Native SSL** in **Settings -> Debug**. This uses a native library for encryption, which is much faster than the Java implementation on older devices (Android 5.1/8.1) and can eliminate stuttering caused by high CPU usage.
+*   **Solution 2:** Increase the buffer size (not yet configurable in UI, check future updates) or lower the video resolution/FPS to free up CPU resources. Using **Software Decoding** can also cause audio stuttering if the CPU is overloaded.
 
 ## Touch / Input
 
