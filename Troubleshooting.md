@@ -7,9 +7,8 @@ If you encounter issues while using HeadUnit Revived, try the solutions below.
 ### Black Screen / No Video
 The connection is established (audio works), but the screen remains black.
 *   **Cause:** Your device's hardware video decoder might be incompatible or failing to initialize correctly (common on some Mediatek/Rockchip devices).
-*   **Solution 1:** Go to **Settings -> Video** and enable **Force Legacy Decoder**. This uses a synchronous decoding mode that is often more compatible with older or quirky hardware.
-*   **Solution 2:** If Legacy Mode fails, enable **Force Software Decoding**. This bypasses the hardware decoder entirely. **Warning:** This uses significant CPU power and may cause the device to heat up or lag.
-*   **Solution 3:** Try changing the **Video Codec** setting from "Auto" to "H.264".
+*   **Solution 1:** Enable **Force Software Decoding** in **Settings -> Video**. This bypasses the hardware decoder entirely. **Warning:** This uses significant CPU power and may cause the device to heat up or lag.
+*   **Solution 2:** Try changing the **Video Codec** setting from "Auto" to "H.264". Some devices struggle with automatic negotiation or H.265.
 
 ### Distorted Video / Green Artifacts / Pixelation
 *   **Solution 1:** Change the **View Mode** in **Settings -> Graphic** to **GLES20**. This uses a different rendering method that handles scaling and color formats better on older hardware (Rockchip/Mediatek).
@@ -43,6 +42,10 @@ If you disable WiFi and Mobile Data, the automatic "Self-Mode" might fail to sta
     4.  Go to HeadUnit Revived -> WiFi menu.
     5.  Select **127.0.0.1** (Localhost) to connect.
     This bypasses the automatic startup logic and works reliably even without internet.
+
+### Google Maps unresponsive in Portrait Mode
+*   **Issue:** Touch interactions like searching or scrolling may not work in Google Maps when using Portrait Mode. You might see the "ripple" effect when tapping, but the map doesn't react.
+*   **Note:** This is a known issue with the Android Auto / Google Maps implementation in vertical orientations and cannot be fixed by Headunit Revived. All other apps typically work correctly.
 
 ## Audio Issues
 

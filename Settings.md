@@ -19,9 +19,21 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Type:** Toggle
     *   **Description:** If enabled, the head unit's GPS data is shared with the phone to improve navigation accuracy and save phone battery.
 
-*   **Wireless Launcher Mode**
+*   **Wireless Headunit Server** (formerly Wireless Launcher Mode)
     *   **Type:** Toggle
     *   **Description:** Enables the background service that listens for wireless Android Auto connections. This is required for wireless projection to start automatically or manually.
+
+*   **Auto start Self-Mode**
+    *   **Type:** Toggle
+    *   **Description:** Automatically starts the "Self-Mode" (local Android Auto simulation) when the application is launched.
+
+*   **Auto-Connect Last Session**
+    *   **Type:** Toggle
+    *   **Description:** Automatically attempts to reconnect to the last used device (WiFi or USB) when the application starts.
+
+*   **Right-hand drive**
+    *   **Type:** Toggle
+    *   **Description:** Adjusts the Android Auto UI for right-hand drive vehicles (e.g., places the navigation bar on the right side). Requires a reconnection to take effect.
 
 ## Graphic Settings
 
@@ -50,10 +62,6 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Type:** Toggle
     *   **Description:** Forces the app to use a software video decoder (e.g., ffmpeg/google.h264) instead of the device's hardware decoder. Useful if the hardware decoder is buggy or incompatible, but significantly increases CPU usage.
 
-*   **Force Legacy Decoder**
-    *   **Type:** Toggle
-    *   **Description:** Forces the use of the legacy (Synchronous) MediaCodec implementation. Enable this on older devices or specific chipsets (like some Mediatek models) that crash with the modern Asynchronous decoder.
-
 *   **Video Codec**
     *   **Options:** Auto, H.264, H.265
     *   **Description:** Selects the video compression format.
@@ -73,7 +81,7 @@ This page describes the various configuration options available in the HeadUnit 
 
 *   **Use AAC Audio**
     *   **Type:** Toggle (Default: Off)
-    *   **Description:** (Experimental) Requests AAC compressed audio instead of uncompressed PCM. This can reduce WiFi bandwidth usage but requires compatible decoding on the Head Unit. Currently, the decoder implementation is work-in-progress.
+    *   **Description:** (Experimental) Requests AAC compressed audio instead of uncompressed PCM. This can reduce WiFi bandwidth usage but requires compatible decoding on the Head Unit.
 
 ## Debug Settings
 
