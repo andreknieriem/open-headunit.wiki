@@ -10,6 +10,7 @@ HeadUnit Revived is an open-source Android Auto head unit emulator for Android.
 *   **[Settings Guide](Settings)**: Detailed explanation of every configuration option.
 *   **[Troubleshooting](Troubleshooting)**: Solutions for black screens, connection drops, and other common issues.
 *   **[FAQ](FAQ)**: Frequently Asked Questions.
+*   **[Contributing Translations](Translations)**: Help translate the app into your language.
 
 ## About the Project
 
