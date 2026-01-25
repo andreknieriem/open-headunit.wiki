@@ -1,58 +1,59 @@
 # Wireless Android Auto
 
-HeadUnit Revived supports wireless Android Auto connections, allowing you to project your phone's screen without a USB cable.
+HeadUnit Revived allows you to connect your phone wirelessly via WiFi. Unlike official Android Auto head units, this app currently does not use Bluetooth for the initial handshake. Instead, it relies on a WiFi connection established via a helper app or manual IP entry.
 
 ## Prerequisites
 
-*   **Phone:** Android 11.0 or higher (compatible with 5GHz WiFi). Some Android 10 phones also work if "Wireless Android Auto" is enabled in Android Auto developer settings.
-*   **Head Unit:** A device with WiFi (5GHz recommended for 1080p/60fps) and Bluetooth.
-*   **App:** HeadUnit Revived installed and granted Location (for WiFi scanning) and "Display over other apps" permissions.
+*   **Phone:** Android 10 or higher with Android Auto installed.
+*   **Head Unit (Tablet):** Android device with WiFi.
+*   **Network:** Both devices must be connected to the **same WiFi network**. This can be:
+    *   A mobile hotspot created by the phone.
+    *   A mobile hotspot created by the head unit.
+    *   An external WiFi router (e.g., in-car LTE router).
 
-## Connection Modes
+## Connection Methods
 
-### 1. Hotspot Mode (Recommended)
-In this mode, the Head Unit creates a WiFi Hotspot, and the phone connects to it. This is the standard method used by commercial Android Auto head units.
+### 1. Using "Wireless Launcher" (Recommended)
+This method uses a small helper app on your phone to automatically find the Head Unit and initiate the connection.
 
-1.  **Enable Hotspot:** Turn on the WiFi Hotspot on your Android Head Unit.
-2.  **Bluetooth:** Pair your phone with the Head Unit via Bluetooth.
-3.  **Launch:** Open HeadUnit Revived.
-4.  **Wait:** The app should detect the Bluetooth connection and automatically negotiate the WiFi credentials with your phone. The phone will then connect to the hotspot and start projection.
+1.  **Install Helper App:** Download and install the "Wireless Launcher" (or "Wifi Launcher") app on your phone. (Note: This is a separate app, often available as an APK or on F-Droid/Play Store under various names compatible with HUR).
+2.  **Head Unit Setup:**
+    *   Open HeadUnit Revived.
+    *   Go to **Settings -> General**.
+    *   Enable **Wireless Headunit Server**. This starts a background server listening for connections.
+3.  **Connect:**
+    *   Open the "Wireless Launcher" app on your phone.
+    *   It should scan for the Head Unit and connect automatically.
+    *   HeadUnit Revived will launch and start the projection.
 
-### 2. Client Mode / Local Network (Experimental)
-In this mode, both the Head Unit and the Phone connect to the same external WiFi network (e.g., a home router or an in-car LTE router).
+### 2. Android Auto Developer Mode (Manual)
+This method requires no extra apps but involves manual steps on the phone.
 
-1.  **Connect WiFi:** Connect both devices to the same WiFi network.
-2.  **IP Address:** You may need to manually trigger the connection if automatic discovery fails.
-3.  **Discovery:** The app attempts to discover compatible phones on the local network using NSD (Network Service Discovery).
+1.  **Enable Developer Mode:**
+    *   Open Android Auto settings on your phone.
+    *   Scroll down to the "Version" section.
+    *   Tap on "Version" 10 times until Developer Mode is enabled.
+2.  **Start Server:**
+    *   In Android Auto settings, tap the three-dot menu (top right).
+    *   Select **Start Headunit Server**.
+3.  **Connect from Head Unit:**
+    *   Open HeadUnit Revived.
+    *   Tap the **WiFi** button.
+    *   Enter the **IP address** of your phone.
+    *   Tap Connect.
 
-## Wireless Launcher Mode
+### 3. Self-Mode (Same Device)
+If you want to run Android Auto on the *same* device where HeadUnit Revived is installed (e.g., using the tablet as both phone and screen):
 
-This feature allows the app to run a background service that listens for wireless connections even when the app is closed.
+1.  Open HeadUnit Revived.
+2.  Tap the **Self Mode** button (or "To Android Auto").
+3.  The app will connect to itself via localhost (127.0.0.1).
 
-*   **Enable:** Go to **Settings -> General** and enable **Wireless Launcher Mode**.
-*   **Function:** When enabled, a foreground service (`WifiProxyService`) runs in the background. It monitors Bluetooth connections and network traffic. When it detects an Android Auto projection request from your phone, it automatically launches the HeadUnit Revived activity.
-*   **Battery Usage:** This service may consume a small amount of battery as it keeps the CPU awake to listen for connections.
+## Troubleshooting
 
-## Manual Connection (Tasker / Intents)
-
-You can trigger a wireless connection manually using Android Intents. This is useful for automation apps like Tasker or MacroDroid.
-
-*   **Action:** `android.intent.action.VIEW`
-*   **Data URI:** `headunit://connect?ip=<PHONE_IP_ADDRESS>`
-*   **Package:** `com.andrerinas.headunitrevived`
-
-**Example (ADB):**
-```bash
-am start -a android.intent.action.VIEW -d "headunit://connect?ip=192.168.1.100" com.andrerinas.headunitrevived
-```
-
-## Troubleshooting Wireless
-
-*   **Stuttering / Lag:**
-    *   Ensure you are using **5GHz WiFi**. 2.4GHz is often too slow and congested for smooth streaming.
-    *   Lower the **FPS Limit** to 30 in Settings.
-    *   Lower the **Resolution** to 800x480 or 1280x720.
-*   **No Connection:**
-    *   Verify Bluetooth is connected.
-    *   Ensure "Wireless Android Auto" is enabled in the Android Auto settings on your phone.
-    *   Toggle **Wireless Launcher Mode** off and on.
+*   **Black Screen:** If the screen remains black, try enabling **Force Software Decoding** in Settings -> Video.
+*   **Lag / Stuttering:** Ensure you are using a **5GHz WiFi** connection. 2.4GHz is often too slow. Lower the resolution or FPS limit if necessary.
+*   **Connection Fails:**
+    *   Verify that both devices are on the exact same network (check IP addresses).
+    *   Ensure no firewall/VPN is blocking the connection.
+    *   Restart the "Headunit Server" on the phone.
