@@ -49,6 +49,10 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Type:** Toggle
     *   **Description:** If enabled, the projection screen will hide the Android status bar and navigation bar (Immersive Mode) to maximize screen real estate.
 
+*   **Screen Orientation**
+    *   **Options:** System Default, Auto (Sensor), Landscape (0°), Landscape Reverse (180°), Portrait (90°), Portrait Reverse (270°)
+    *   **Description:** Manually overrides the screen orientation of the head unit app. Useful if your device's accelerometer is broken or mounted in a fixed position.
+
 *   **View Mode**
     *   **Options:** SurfaceView, TextureView, GLES20
     *   **Description:** Selects the Android View type used for rendering the video stream.

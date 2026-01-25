@@ -5,7 +5,7 @@ HeadUnit Revived allows you to connect your phone wirelessly via WiFi. Unlike of
 ## Prerequisites
 
 *   **Phone:** Android 10 or higher with Android Auto installed.
-*   **Head Unit (Tablet):** Android device with WiFi.
+*   **Head Unit (Tablet):** Android 4.1+ device with WiFi.
 *   **Network:** Both devices must be connected to the **same WiFi network**. This can be:
     *   A mobile hotspot created by the phone.
     *   A mobile hotspot created by the head unit.
