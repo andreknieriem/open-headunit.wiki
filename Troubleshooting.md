@@ -52,6 +52,11 @@ If you disable WiFi and Mobile Data, the automatic "Self-Mode" might fail to sta
 ### No Audio
 *   **Solution:** Check the volume levels on both the Head Unit and the Phone. Android Auto has separate volume channels for Media, Navigation, and Voice Assistant.
 
+### Music keeps pausing / Audio cuts out
+*   **Issue:** Music pauses every few seconds or audio stutters intermittently.
+*   **Cause:** This is often a known bug in Android Auto's Bluetooth handling or a conflict with other apps on the phone trying to take audio focus.
+*   **Solution:** Check the [Google Support Thread](https://support.google.com/androidauto/thread/292803756/music-keeps-pausing-in-android-auto?hl=en). Try disabling "Media audio" in the Bluetooth settings for the Head Unit on your phone, or ensure no other apps (like voice assistants or other players) are active in the background on your phone.
+
 ### Audio Stuttering
 *   **Solution 1:** Enable **Use Native SSL** in **Settings -> Debug**. This uses a native library for encryption, which is much faster than the Java implementation on older devices (Android 5.1/8.1) and can eliminate stuttering caused by high CPU usage.
 *   **Solution 2:** Increase the buffer size (not yet configurable in UI, check future updates) or lower the video resolution/FPS to free up CPU resources. Using **Software Decoding** can also cause audio stuttering if the CPU is overloaded.
