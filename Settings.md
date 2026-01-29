@@ -5,8 +5,20 @@ This page describes the various configuration options available in the HeadUnit 
 ## General Settings
 
 *   **Night Mode**
-    *   **Options:** Auto, Day, Night, Auto (Wait for GPS), None
-    *   **Description:** Controls the day/night theme of the Android Auto projection. "Auto" uses the system time or sensor data. "Auto (Wait for GPS)" delays the switch until a GPS lock determines sunset/sunrise times at your location.
+    *   **Options:** Auto (Time), Day, Night, Auto (Time + GPS), Light Sensor, Screen Brightness
+    *   **Description:** Controls the day/night theme of the Android Auto projection.
+        *   **Auto (Time):** Uses the current system time and last known location to calculate sunset/sunrise.
+        *   **Auto (Time + GPS):** Similar to Auto, but waits for a fresh GPS lock before applying calculated times to ensure accuracy.
+        *   **Light Sensor:** Uses the tablet's physical ambient light sensor (if available) to switch modes.
+        *   **Screen Brightness:** Monitors the system display brightness. Useful if your tablet/car automatically dims the screen when headlights are turned on.
+    *   **Calculation Info:** In Auto modes, the app displays the currently calculated sunrise/sunset times directly in the settings for transparency.
+
+*   **Night Mode Threshold (Lux / Brightness)**
+    *   **Type:** Numeric Input (Dynamic based on mode)
+    *   **Description:** Sets the threshold for switching to Night mode. 
+        *   **Lux:** (For Light Sensor mode) Values between 0-10000. Default is 100. Below this value, the app switches to Night mode.
+        *   **Brightness:** (For Screen Brightness mode) Values between 0-255. Default is 40. Below this value, the app switches to Night mode.
+    *   **Hysteresis & Debounce:** The app uses a 2-second debounce and a small buffer (Hysteresis) to prevent flickering when the values are near the threshold.
 
 *   **Mic Sample Rate**
     *   **Options:** 8kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz

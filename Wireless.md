@@ -16,15 +16,15 @@ HeadUnit Revived allows you to connect your phone wirelessly via WiFi. Unlike of
 ### 1. Using "Wireless Launcher" (Recommended)
 This method uses a small helper app on your phone to automatically find the Head Unit and initiate the connection.
 
-1.  **Install Helper App:** Download and install the "Wireless Launcher" (or "Wifi Launcher") app on your phone. (Note: This is a separate app, often available as an APK or on F-Droid/Play Store under various names compatible with HUR).
+1.  **Install Helper App:** Download and install the "Wireless Launcher" (or "Wifi Launcher") app on your phone.
 2.  **Head Unit Setup:**
     *   Open HeadUnit Revived.
     *   Go to **Settings -> General**.
     *   Enable **Wireless Headunit Server**. This starts a background server listening for connections.
-3.  **Connect:**
-    *   Open the "Wireless Launcher" app on your phone.
-    *   It should scan for the Head Unit and connect automatically.
-    *   HeadUnit Revived will launch and start the projection.
+3.  **Automatic Discovery:** 
+    *   The app features a robust **Network Discovery Loop** that scans all active network interfaces (WiFi, Hotspot, P2P) every 10 seconds.
+    *   It automatically detects and triggers compatible launcher apps on your phone (on Port 5289) or connects to manual Headunit Servers (on Port 5277).
+    *   Once triggered, your phone will initiate the projection automatically.
 
 ### 2. Android Auto Developer Mode (Manual)
 This method requires no extra apps but involves manual steps on the phone.
