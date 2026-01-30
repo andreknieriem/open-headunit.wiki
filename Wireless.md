@@ -14,20 +14,22 @@ HeadUnit Revived allows you to connect your phone wirelessly via WiFi. Unlike of
 ## Connection Methods
 
 ### 1. Using "Wireless Launcher" (Recommended)
-This method uses a small helper app on your phone to automatically find the Head Unit and initiate the connection.
+This method is the most reliable, especially when using a Mobile Hotspot. It uses a small helper app on your phone to automatically find the Head Unit and initiate the connection (Reverse Connection).
 
-1.  **Install Helper App:** Download and install the "Wireless Launcher" (or "Wifi Launcher") app on your phone.
+1.  **Install Helper App:** Download and install the "Wireless Launcher" (or "Wifi Launcher") app on your phone (available on Play Store).
 2.  **Head Unit Setup:**
     *   Open HeadUnit Revived.
     *   Go to **Settings -> General**.
-    *   Enable **Wireless Headunit Server**. This starts a background server listening for connections.
-3.  **Automatic Discovery:** 
-    *   The app features a robust **Network Discovery Loop** that scans all active network interfaces (WiFi, Hotspot, P2P) every 10 seconds.
-    *   It automatically detects and triggers compatible launcher apps on your phone (on Port 5289) or connects to manual Headunit Servers (on Port 5277).
-    *   Once triggered, your phone will initiate the projection automatically.
+    *   Enable **Wireless Headunit Server**. This starts a background server listening for connections on Port 5288.
+3.  **Connect:**
+    *   Start the "Wireless Launcher" service on your phone.
+    *   HeadUnit Revived will automatically detect the phone (via Port 5289) and trigger the connection.
+    *   Alternatively, the Launcher app on the phone will find the Headunit via NSD (mDNS) and connect to it.
 
-### 2. Android Auto Developer Mode (Manual)
-This method requires no extra apps but involves manual steps on the phone.
+### 2. Android Auto Developer Mode (Native / Manual)
+This method requires no extra apps but involves manual steps on the phone. It uses the "Headunit Server" built into Android Auto (Port 5277).
+
+**⚠️ Important Limitation:** This method may fail if you are using a **Phone Hotspot** that assigns IPs in the `10.x.x.x` range (Carrier-Grade NAT range). In this scenario, the Android Auto Headunit Server on the phone often blocks incoming connections or binds to the wrong interface. **If you encounter connection timeouts or handshake failures in this mode, please use Method 1 (Wireless Launcher).**
 
 1.  **Enable Developer Mode:**
     *   Open Android Auto settings on your phone.
@@ -39,8 +41,8 @@ This method requires no extra apps but involves manual steps on the phone.
 3.  **Connect from Head Unit:**
     *   Open HeadUnit Revived.
     *   Tap the **WiFi** button.
-    *   Enter the **IP address** of your phone.
-    *   Tap Connect.
+    *   Click **Scan**. If your phone is found (e.g., Gateway IP `192.168.x.1`), click it to connect.
+    *   Or: manually add your phone's IP address via "Add new" button.
 
 ### 3. Self-Mode (Same Device)
 If you want to run Android Auto on the *same* device where HeadUnit Revived is installed (e.g., using the tablet as both phone and screen):
@@ -53,7 +55,5 @@ If you want to run Android Auto on the *same* device where HeadUnit Revived is i
 
 *   **Black Screen:** If the screen remains black, try enabling **Force Software Decoding** in Settings -> Video.
 *   **Lag / Stuttering:** Ensure you are using a **5GHz WiFi** connection. 2.4GHz is often too slow. Lower the resolution or FPS limit if necessary.
-*   **Connection Fails:**
-    *   Verify that both devices are on the exact same network (check IP addresses).
-    *   Ensure no firewall/VPN is blocking the connection.
-    *   Restart the "Headunit Server" on the phone.
+*   **Connection Fails (Hotspot):** If you use a Phone Hotspot and cannot connect manually (Method 2), verify if your IP is `10.x.x.x`. If so, switch to **Method 1 (Wireless Launcher)**.
+*   **Firewall/VPN:** Ensure no local VPN or Firewall app on the phone is blocking Port 5277 or 5288.
