@@ -4,6 +4,10 @@ This page describes the various configuration options available in the HeadUnit 
 
 ## General Settings
 
+*   **Language** (New in 1.13.3)
+    *   **Options:** System Default, English, German, Spanish, etc.
+    *   **Description:** Manually select the application language. Changes are applied instantly across the entire app.
+
 *   **Night Mode**
     *   **Options:** Auto (Time), Day, Night, Auto (Time + GPS), Light Sensor, Screen Brightness
     *   **Description:** Controls the day/night theme of the Android Auto projection.
@@ -40,6 +44,24 @@ This page describes the various configuration options available in the HeadUnit 
 *   **View Mode**
     *   **Options:** SurfaceView, TextureView, GLES20
     *   **Description:** SurfaceView is usually the most efficient. Use GLES20 only for very old hardware.
+
+## Audio Settings
+
+*   **Audio Sink**
+    *   **Type:** Toggle
+    *   **Description:** Enables audio playback on the headunit. If disabled, sound will play from the phone.
+
+*   **Microphone Input Source** (New in 1.13.2)
+    *   **Options:** Default, Microphone, Voice Recognition, Voice Communication
+    *   **Description:** Select the Android audio source for the microphone. "Voice Communication" is recommended for echo cancellation.
+
+*   **Mic Sample Rate**
+    *   **Options:** 16kHz, 44.1kHz, 48kHz
+    *   **Description:** Sets the sampling rate for the microphone input.
+
+*   **Use AAC Audio**
+    *   **Type:** Toggle (Experimental)
+    *   **Description:** Uses compressed AAC for audio streams to save bandwidth.
 
 ## Debug Settings
 
