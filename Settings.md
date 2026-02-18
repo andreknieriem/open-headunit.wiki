@@ -20,6 +20,10 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Type:** Toggle
     *   **Description:** If enabled, the head unit's GPS data is shared with the phone.
 
+*   **Auto-Start on Bluetooth** (New in 1.14.0)
+    *   **Type:** Toggle
+    *   **Description:** Automatically opens the app when a specific Bluetooth device (e.g., your car's headunit) is connected.
+
 *   **Auto-Connect Last Session**
     *   **Type:** Toggle
     *   **Description:** Automatically attempts to reconnect to the last used device on app startup.
@@ -50,6 +54,9 @@ This page describes the various configuration options available in the HeadUnit 
 *   **Audio Sink**
     *   **Type:** Toggle
     *   **Description:** Enables audio playback on the headunit. If disabled, sound will play from the phone.
+
+*   **Audio Volume Offsets** (New in 1.14.0)
+    *   **Description:** Provides separate volume gain controls for Media, Assistant, and Navigation streams. Accessible via a consolidated dialog with vertical sliders (0% to 200%).
 
 *   **Microphone Input Source** (New in 1.13.2)
     *   **Options:** Default, Microphone, Voice Recognition, Voice Communication
