@@ -24,9 +24,12 @@ This page describes the various configuration options available in the HeadUnit 
     *   **Type:** Toggle
     *   **Description:** Automatically opens the app when a specific Bluetooth device (e.g., your car's headunit) is connected.
 
-*   **Auto-Connect Last Session**
+*   **Auto-Connect Last Session** (Updated in 1.14.1)
     *   **Type:** Toggle
-    *   **Description:** Automatically attempts to reconnect to the last used device on app startup.
+    *   **Description:** Automatically attempts to reconnect to the last used device on app startup. Now also includes **USB Auto-Connect**: if enabled, the app will automatically start projection as soon as a known USB device is plugged in.
+
+*   **Keymap** (Updated in 1.14.1)
+    *   **Description:** Opens the Keymap configuration screen where you can map physical keys (like steering wheel buttons) to Android Auto functions. Features an enhanced **Key-Sniffer** that logs all key events, special characters (ö, ü, ß), and proprietary steering wheel intents (MTC, FYT) directly in the UI for easier troubleshooting.
 
 ## Graphic Settings
 

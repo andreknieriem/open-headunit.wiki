@@ -28,9 +28,11 @@ The connection is established (audio works), but the screen remains black.
 
 ### Audio stays on the Phone
 The video is projected, but the music plays through the phone speakers.
+*   **Improvement in 1.14.1:** We implemented `MediaSession` support and proactive audio focus requests. This ensures that HURev has higher priority and prevents other apps on the tablet from blocking the audio stream.
 *   **Solution 1:** In Headunit Revived Settings, try toggling **Use AAC Audio** (OFF is usually more stable).
-*   **Solution 2:** Check your music app (e.g., Spotify) on the phone. Ensure the output device is set to "This Phone" or "Android Auto" and not redirected to another Bluetooth device.
-*   **Solution 3:** Ensure **Enable Audio Sink** is turned ON in Settings.
+*   **Solution 2:** Clear any other music or radio apps from the background on your tablet/headunit device.
+*   **Solution 3:** Check your music app (e.g., Spotify) on the phone. Ensure the output device is set to "This Phone" or "Android Auto" and not redirected to another Bluetooth device.
+*   **Solution 4:** Ensure **Enable Audio Sink** is turned ON in Settings.
 
 ### Audio Stuttering
 *   **Solution:** Enable **Use Native SSL** in **Settings -> Debug**. This is significantly faster on older devices. Version 1.12.0 now uses 16KB page-aligned libraries for maximum compatibility.
