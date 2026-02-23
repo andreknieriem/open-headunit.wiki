@@ -33,4 +33,4 @@ You can trigger a wireless connection attempt using an Android Intent. This is u
 | Purpose | Action / Data |
 | :--- | :--- |
 | **Connect to IP** | `headunit://connect?ip=192.168.x.x` |
-| **Stop Projection** | (In development) |
+| **Disconnect Session** | `headunit://disconnect` |
