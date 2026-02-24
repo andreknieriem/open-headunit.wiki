@@ -18,13 +18,18 @@ If you use **Wireless Mode: Helper Mode** (Settings -> General), HeadUnit Revive
 *   Once a request is received, the app pops up automatically.
 *   **Tip:** Whitelist HeadUnit Revived in your tablet's "Battery Optimization" or "Auto-Start" settings.
 
-## 3. Power Users: Tasker / MacroDroid
+## 3. Power Users: Tasker / MacroDroid / App Shortcuts
 
-You can trigger a wireless connection attempt using an Android Intent. This is useful if you have a custom dashboard or complex automation needs.
+You can trigger actions using Android Intents or the new App Shortcuts (v1.14.3+).
 
-### Intent Data
+### App Shortcuts (Easiest for Samsung Modes & Routines)
+Headunit Revived supports static shortcuts that are automatically detected by system automation tools:
+*   **Connect:** Automatically connects to the last known device.
+*   **Disconnect:** Safely ends the current session.
+
+### Android Intents
+If you have complex automation needs, you can use the following intent data:
 *   **Action:** `android.intent.action.VIEW`
-*   **Data:** `headunit://connect?ip=<YOUR_HEADUNIT_IP>`
 *   **Package:** `com.andrerinas.headunitrevived`
 *   **Target:** Activity
 
@@ -33,4 +38,5 @@ You can trigger a wireless connection attempt using an Android Intent. This is u
 | Purpose | Action / Data |
 | :--- | :--- |
 | **Connect to IP** | `headunit://connect?ip=192.168.x.x` |
+| **Connect (Last Device)** | `headunit://connect` |
 | **Disconnect Session** | `headunit://disconnect` |
