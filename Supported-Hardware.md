@@ -15,9 +15,6 @@ Android Head Units use a vast variety of processors (SoCs). Some work perfectly 
 | Noname Chinese Tablet | 8.1 or 5.1, hard to tell | Portrait | Resolution: 1080p, DPI: 150, View-Mode: Gles20, Video-Codec: H264 |
 
 ## Tips for choosing settings
-
-*   **Black Screen but Audio works:** Switch to **Force Legacy Decoder**.
-*   **Video Freezes:** Lower **FPS Limit** to 30 or **Resolution** to 720p.
 *   **Laggy Input:** Try changing the **DPI** to a fixed value (e.g., 160 or 240) instead of Auto.
 
 *If you have tested a device not listed here, please open an issue or discussion on GitHub to help the community!*
