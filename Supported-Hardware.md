@@ -5,7 +5,7 @@ Android Head Units use a vast variety of processors (SoCs). Some work perfectly 
 ## Tested Devices
 
 | Device / SoC Type | Android Version | View| Recommended Settings (different from default) |
-| :--- |:-------------------------| :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | Samsung Galaxy S24 | 16 | Landscape | Resolution: 1080p, DPI 240 |
 | Samsung Galaxy S24 | 16 | Portrait | Resolution: 1080p, DPI 175 |
 | Amazon Fire HD 8 | 9 | Landscape | View-Mode: Gles20, Video-Codec: H264 |
