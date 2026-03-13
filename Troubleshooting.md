@@ -24,6 +24,15 @@ The connection is established (audio works), but the screen remains black.
 *   **Note:** If you are using a **Phone Hotspot** (10.x.x.x networks), manual connection (Port 5277) often fails due to phone-side routing bugs.
 *   **Solution:** Switch to **Wireless Mode: Helper Mode** in the tablet settings and use the **Wireless Helper** app on your phone.
 
+### Wireless Connection Drops Frequently
+If your wireless connection is established but drops after a few seconds or minutes, it is likely caused by a battery-saving or "smart" network feature on your phone.
+*   **Cause:** Modern phones have features like "WiFi Assistant," "Switch to mobile data," or "Network acceleration." Since the WiFi network created by your headunit (or the hotspot) often doesn't provide internet access, the phone OS might decide to kill the WiFi connection to "help" you stay online.
+*   **Solution:** Go to your phone's **WiFi Settings -> Advanced/Additional Settings** and disable features like:
+    *   "Switch between networks"
+    *   "WiFi Assistant"
+    *   "Network acceleration"
+    *   "Avoid poor connections"
+
 ## Audio Issues
 
 ### Audio stays on the Phone
