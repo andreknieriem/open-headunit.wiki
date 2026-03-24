@@ -1,6 +1,6 @@
 # Application Settings
 
-This page provides a detailed explanation of the configuration options in Headunit Revived.
+This page provides a detailed explanation of all configuration options in Headunit Revived.
 
 ## General Settings
 
@@ -9,48 +9,77 @@ Scans your hardware and recommends the best settings for **Resolution**, **DPI**
 *   **Recommendation:** Use this tool first if you experience a black screen or if UI elements look too small/large.
 
 ### Language
-Select your preferred UI language. The app supports 12+ languages including English, German, Spanish, Russian, and more.
+Select your preferred UI language. The app supports 13+ languages. Changes are applied instantly.
 
 ### Night Mode
 *   **Auto (Time):** Sunset/Sunrise calculated based on last known location.
-*   **Auto (Time + GPS):** Waits for a GPS lock for precise time calculation.
-*   **Light Sensor:** Uses the device's physical light sensor.
-*   **Screen Brightness:** Switches based on system brightness level.
+*   **Auto (Time + GPS):** Waits for a fresh GPS lock for precise time calculation.
+*   **Light Sensor:** Uses the device's physical ambient light sensor.
+*   **Screen Brightness:** Switches based on system display brightness (useful for headunits that dim with headlights).
 
 ### Wireless Mode
-*   **Helper Mode (Recommended):** The tablet waits for a trigger from the **Wireless Helper** app on your phone. Supports **Wi-Fi Direct (P2P)** for automatic discovery.
-*   **Auto-Scan:** Actively searches for phones running an AA Headunit Server.
+*   **Helper Mode (Recommended):** Tablet waits for a trigger from the **Wireless Helper** app. Supports Wi-Fi Direct (P2P).
+*   **Auto-Scan:** Tablet actively searches for phones running an AA Headunit Server (Port 5277).
+
+### Auto-Start & Connectivity
+*   **Auto-Start on Bluetooth:** Automatically opens the app when a specific Bluetooth device is connected.
+*   **Auto-Connect Priority:** Reorder connection methods (Last Session, USB, Self-Mode) via drag-and-drop.
+*   **Auto-Connect Single USB:** Automatically connects if only one compatible USB device is found.
+*   **Exit on Disconnect (v2.1.0+):** Gracefully closes the app and background service when the phone is disconnected.
+
+## Navigation & System Integration
+
+### GPS for Navigation
+If enabled, the tablet's GPS data is shared with the phone to improve accuracy and save phone battery.
+
+### Navigation Provider
+Headunit Revived registers as a system-wide navigation app. This allows vehicle systems (like BMW iDrive) to recognize it and display directions in instrument clusters or HUDs (if supported).
 
 ## Graphic & Video Settings
 
-### Screen Mode (v2.0.0+)
+### Screen Mode
 *   **Normal:** Status and navigation bars are always visible.
-*   **Immersive:** Hides all system bars.
-*   **Hide Status Bar Only:** Keeps the navigation bar visible. Use this if your tablet's hardware buttons overlap with the immersive view.
+*   **Immersive:** Both bars are hidden.
+*   **Hide Status Bar Only:** Recommended if hardware buttons overlap with the view.
 
-### Resolution
-Select between 480p, 720p, 1080p, or 1440p. 
-*   **Note:** 1440p requires a powerful chipset and H.265 (HEVC) support.
+### Stretch to Fill (v2.1.0+)
+Forces the video projection to fill the entire available screen area, ignoring the original aspect ratio. Requires a session restart.
 
-### DPI
-Controls the size of icons and text.
-*   **Portrait Fix:** Use a value **below 200** (e.g., 190) if Google Maps touch controls are unresponsive in vertical mode.
+### Custom Insets (Margins)
+Manually adjust Top, Bottom, Left, Right margins. **Crucial for buggy headunits** where system bars overlay the app buttons.
 
-### View Mode
-*   **TextureView (Default):** Recommended for most devices. Fixes distortion on Android 4.x.
-*   **SurfaceView:** More efficient, but can have scaling issues on older hardware.
-*   **GLES20:** Best for legacy headunits (Android 5.0 - 8.1) that show a black screen with standard views.
+### Resolution & DPI
+*   **Resolution:** 480p up to 1440p (H.265 required for 1440p).
+*   **DPI:** Controls the size of icons/text. Set to `0` for Auto.
+
+### Video Codec & Performance
+*   **Codec:** H.264 (Standard) or H.265 (Better quality). 
+*   **H.265 Optimization (v2.1.0+):** Features 4MB buffers and VPS/SPS/PPS parsing to eliminate artifacts on 4K-capable hardware.
+*   **FPS Limit:** Toggle between 30 FPS (stable) and 60 FPS (smooth).
+*   **View Mode:** TextureView (Default), SurfaceView (Efficient), or GLES20 (Legacy).
 
 ## Audio & Input Settings
 
-### Audio Volume Offsets (v1.14.0+)
-Balance the volume between **Media**, **Voice Assistant**, and **Navigation** prompts using vertical sliders.
+### Audio Sink
+If enabled, audio plays through the headunit. If disabled, audio stays on the phone.
+
+### Audio Volume Offsets
+Separate volume gain controls (0% to 200%) for **Media**, **Assistant**, and **Navigation** streams.
+
+### Microphone Input
+*   **Input Source:** Default, Microphone, Voice Recognition, or **Voice Communication** (Recommended for Echo Cancellation).
+*   **Sample Rate:** 16kHz up to 48kHz.
+*   **Use AAC Audio:** (Experimental) Uses compressed audio to save WiFi bandwidth.
 
 ### Keymap
-The built-in Key-Sniffer allows you to map steering wheel buttons or iDrive-style knobs to AA commands.
+Map physical keys (steering wheel, knobs) to AA functions. 
+*   **BMW iDrive Fix (v2.1.0+):** `ENTER` is automatically mapped to `DPAD_CENTER` for full compatibility.
 
 ## Debugging
 
-### Logging (v2.0.0+)
-*   **Log Level:** Adjust verbosity for troubleshooting.
-*   **Export Logs:** Save a log file to your device to share with developers.
+### Logging
+*   **Log Level:** Adjust verbosity (Info, Debug, Verbose).
+*   **Export Logs:** Save logs to a public folder to share with developers.
+
+### Use Native SSL
+Uses native OpenSSL for significantly better performance on older chipsets. Mandatory for Android 15+.
