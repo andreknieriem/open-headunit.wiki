@@ -5,27 +5,42 @@ This page provides a detailed explanation of all configuration options in Headun
 ## General Settings
 
 ### Auto-Optimization Wizard (v2.0.0+)
-Scans your hardware and recommends the best settings for **Resolution**, **DPI**, and **Codec**.
+Scans your hardware and display to automatically recommend the optimal **Resolution**, **DPI**, and **Video Codec**.
 *   **Recommendation:** Use this tool first if you experience a black screen or if UI elements look too small/large.
 
 ### Language
 Select your preferred UI language. The app supports 13+ languages. Changes are applied instantly.
-
-### Night Mode
-*   **Auto (Time):** Sunset/Sunrise calculated based on last known location.
-*   **Auto (Time + GPS):** Waits for a fresh GPS lock for precise time calculation.
-*   **Light Sensor:** Uses the device's physical ambient light sensor.
-*   **Screen Brightness:** Switches based on system display brightness (useful for headunits that dim with headlights).
 
 ### Wireless Mode
 *   **Helper Mode (Recommended):** Tablet waits for a trigger from the **Wireless Helper** app. Supports Wi-Fi Direct (P2P).
 *   **Auto-Scan:** Tablet actively searches for phones running an AA Headunit Server (Port 5277).
 
 ### Auto-Start & Connectivity
+*   **Auto-Connect Priority:** Reorder connection methods via drag-and-drop and enable/disable them individually:
+    *   **Last Session:** Automatically reconnects to the last used device (USB or WiFi).
+    *   **Self-Mode:** Launches local Android Auto simulation.
+    *   **Single USB:** Automatically connects if only one compatible USB device is found.
 *   **Auto-Start on Bluetooth:** Automatically opens the app when a specific Bluetooth device is connected.
-*   **Auto-Connect Priority:** Reorder connection methods (Last Session, USB, Self-Mode) via drag-and-drop.
-*   **Auto-Connect Single USB:** Automatically connects if only one compatible USB device is found.
-*   **Exit on Disconnect (v2.1.0+):** Gracefully closes the app and background service when the phone is disconnected.
+*   **Exit on Disconnect (v2.1.0+):** Gracefully closes the app and service when the phone is disconnected.
+
+## Dark Mode & UI Themes
+
+### Application Theme (UI)
+Choose how the app interface itself looks:
+*   **Clear / Dark / Extreme Dark:** Static themes.
+*   **Auto (Time / GPS):** Switches based on sunrise/sunset.
+*   **Light Sensor / Screen Brightness:** Switches based on hardware ambient light or system brightness. Includes a configurable **Threshold Slider**.
+*   **Manual Time:** Set specific hours for the theme switch.
+
+### Visual Options
+*   **Monochrome Icons:** Switches app icons to a simplified black/white style.
+*   **Extreme Dark Mode:** Forces a pitch-black background (OLED friendly) for auto modes.
+*   **Gradient Background:** Enables a subtle gradient effect on menus (Disabled in Extreme Dark).
+
+### Android Auto Night Mode
+Controls the theme of the projected Android Auto interface:
+*   **Same modes as App Theme:** (Auto, Sensor, Brightness, Manual Time).
+*   **AA Monochrome (v2.0.0+):** Desaturates colors during night mode to reduce glare. Features a **Desaturation Level** slider (0% to 100%).
 
 ## Navigation & System Integration
 
