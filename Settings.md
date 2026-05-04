@@ -20,6 +20,7 @@ Select your preferred UI language. The app supports 15+ languages. Changes are a
     *   **Manual:** You must manually start the server on the phone.
     *   **Auto:** Tablet actively searches for phones running an AA Headunit Server (Port 5277).
     *   **Auto-Enable Hotspot:** (Experimental) Automatically enables the tablet's hotspot when searching in Auto mode.
+*   **Listen for USB Devices (v2.2.2+):** Toggles the Android system USB permission prompt. Decoupled from Auto-Start to prevent annoying popups for non-AA devices while allowing reliable detection of phones.
 
 ### Auto-Start & Connectivity
 *   **Auto-Connect Priority:** Reorder connection methods via drag-and-drop and enable/disable them individually:
@@ -81,8 +82,8 @@ Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for bug
 *   **DPI:** Controls the size of icons/text. Set to `0` for Auto.
 
 ### Video Codec & Performance
-*   **Codec:** Auto, H.264 (Standard), or H.265 (Better quality). 
-*   **H.265 Optimization (v2.1.0+):** Features 4MB buffers and VPS/SPS/PPS parsing to eliminate artifacts on 4K-capable hardware.
+*   **Video Codec:** Auto, H.264 (Standard), or H.265 (Better quality). 
+*   **H.265 Optimization:** Features dynamic buffer sizing (2MB for <=1080p, 8MB for 4K) to prevent crashes on Allwinner/Rockchip chipsets while maintaining 4K performance.
 *   **FPS Limit:** Toggle between 30 FPS (stable) and 60 FPS (smooth).
 *   **View Mode:** SurfaceView (Efficient, Default), TextureView (Flexible), or GLES20 (High Performance / Legacy).
 
@@ -91,8 +92,9 @@ Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for bug
 ### Audio Sink
 If enabled, audio plays through the headunit. If disabled, audio stays on the phone.
 
-### Audio Volume Offsets
-Separate volume gain controls (0% to 200%) for **Media**, **Assistant**, and **Navigation** streams.
+### Audio Volume & Streams (v2.2.2+)
+*   **Separate Audio Streams:** If enabled, the app uses independent Android audio streams for Media, Assistant, and Navigation.
+*   **Volume Offsets:** Separate volume gain controls (0% to 200%) for each stream.
 
 ### Audio Latency & Stability (v2.2.0+)
 *   **Audio Latency Multiplier:** Adjusts the internal audio buffer size. 
@@ -105,6 +107,7 @@ Separate volume gain controls (0% to 200%) for **Media**, **Assistant**, and **N
 
 ### Microphone Input
 *   **Input Source:** Default, Microphone, Voice Recognition, or **Voice Communication** (Recommended for Echo Cancellation). Supports **Bluetooth SCO** for external mics.
+*   **Voice Processing (v2.2.2+):** Supports hardware-level **Noise Suppression**, **Automatic Gain Control**, and **Acoustic Echo Cancellation** (AEC).
 *   **Sample Rate:** 16kHz up to 48kHz.
 *   **Use AAC Audio:** (Experimental) Uses compressed audio to save WiFi bandwidth.
 
