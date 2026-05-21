@@ -50,3 +50,31 @@ The video is projected, but the music plays through the phone speakers.
 
 ### Touch Not Working
 *   **Solution:** Try changing the **DPI** in **Settings -> Graphic**. Setting it to 0 (Auto) usually works best.
+
+## Self-Mode Issues
+
+### Self-mode on Android 10 (Q) and below
+Google has disabled the automatic wireless projection startup for Android 10 and below in Android Auto versions 16.4 and higher. While Self-mode still works on newer Android versions, it is normally impossible to trigger projection on Android 10 and below directly.
+
+#### Workaround: Connecting via Wi-Fi Loopback
+
+You can bypass this restriction by starting the built-in Android Auto Headunit Server on your phone and connecting via Wi-Fi mode in Headunit Revived.
+
+**Step 1: Enable Android Auto Developer Options**
+The standard Android Auto menu hides the advanced tools we need. To unlock them:
+1. Open your phone's Settings → Connected devices → Android Auto (or search for "Android Auto" in your Settings app).
+2. Scroll all the way to the bottom to find the **Version** stub.
+3. Tap the "Version and permission info" section rapidly 10 times. A pop-up will appear saying that Developer Settings are now enabled.
+
+**Step 2: Start the Headunit Server**
+Now that the hidden menu is unlocked:
+1. While still in the Android Auto settings, tap the three dots in the top-right corner.
+2. Select **Start head unit server** from the dropdown menu.
+3. You will see a persistent notification in your status bar confirming that the Android Auto server is running in the background.
+
+**Step 3: Connecting via Wi-Fi Mode in Headunit Revived**
+Instead of tapping Self-mode on the main screen, we will force the app to connect to the active server using a virtual Wi-Fi loopback connection:
+1. **Configure Settings:** Open Headunit Revived, go to Settings, and make sure your **Wireless Mode** is set to **Manual**.
+2. **Select Wi-Fi:** Go back to the Headunit Revived main screen and tap the **Wi-Fi** button.
+3. **Search for the Server:** The app will start scanning the network (in this case, your phone's internal loopback address).
+4. **Select Your Device:** Your local Android Auto server will pop up in the available connections list. Tap on it, and the Android Auto dashboard will launch successfully!
