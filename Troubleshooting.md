@@ -74,7 +74,7 @@ Now that the hidden menu is unlocked:
 
 **Step 3: Connecting via Wi-Fi Mode in Headunit Revived**
 Instead of tapping Self-mode on the main screen, we will force the app to connect to the active server using a virtual Wi-Fi loopback connection:
-1. **Configure Settings:** Open Headunit Revived, go to Settings, and make sure your **Wireless Mode** is set to **Manual**.
+1. **Configure Settings:** Open Headunit Revived, go to Settings, and make sure your **Wireless Mode** is set to **Headunit Server**.
 2. **Select Wi-Fi:** Go back to the Headunit Revived main screen and tap the **Wi-Fi** button.
 3. **Search for the Server:** The app will start scanning the network (in this case, your phone's internal loopback address).
 4. **Select Your Device:** Your local Android Auto server will pop up in the available connections list. Tap on it, and the Android Auto dashboard will launch successfully!
