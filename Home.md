@@ -2,11 +2,11 @@
 
 HeadUnit Revived is an open-source Android Auto head unit emulator for Android.
 
-**Latest Version: v.2.1.1** (Featuring Hotspot Support and Audio Focus Enhancements)
+**Latest Version: v.2.3.1** (Featuring Audio Mixer and Static Audio Focus)
 
 ## Documentation
 
-*   **[Installation & Setup](Wireless)**: Learn how to connect wirelessly or via USB. **(Updated for v.2.1.1 with Hotspot support!)**
+*   **[Installation & Setup](Wireless)**: Learn how to connect wirelessly or via USB. **(Updated for v.2.3.1 with Audio Mixer!)**
 *   **[Changelog](Changelog)**: See what's new in the latest versions.
 *   **[Supported Hardware](Supported-Hardware)**: Optimal settings for different chipsets (MTK, Rockchip, etc.).
 *   **[Automation Guide](Automation)**: Autostart with Tasker, MacroDroid and Intents.
