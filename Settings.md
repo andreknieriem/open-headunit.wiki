@@ -15,12 +15,15 @@ Select your preferred UI language. The app supports 15+ languages. Changes are a
 *   **Helper Mode (Recommended):** Tablet waits for a trigger from the **Wireless Helper** app. 
     *   **Strategies:** Wi-Fi Direct (P2P), Shared Wi-Fi, Phone Hotspot, Tablet Hotspot (Passive), Google Nearby (Beta).
     *   **Wait for Wi-Fi:** (Wi-Fi Direct only) Waits for a stable Wi-Fi connection before initiating the P2P handshake. Includes a configurable timeout (5s to 30s).
+    *   **Configure Wireless Helper QR (v3.0.0+):** Generates and displays a QR code containing the tablet's active Hotspot credentials. Scan this QR code using the companion Wireless Helper app on your phone for instant, automatic configuration.
 *   **Native AA (Beta):** Implements the official Android Auto Wireless protocol. Allows phones to find the tablet directly in the Android Auto settings without a helper app.
 *   **Headunit Server:** 
     *   **Manual:** You must manually start the server on the phone.
     *   **Auto:** Tablet actively searches for phones running an AA Headunit Server (Port 5277).
     *   **Auto-Enable Hotspot:** (Experimental) Automatically enables the tablet's hotspot when searching in Auto mode.
 *   **Listen for USB Devices (v2.2.2+):** Toggles the Android system USB permission prompt. Decoupled from Auto-Start to prevent annoying popups for non-AA devices while allowing reliable detection of phones.
+    *   **USB Whitelisting (v3.0.0+):** Automatically ignores Apple devices (Vendor ID `0x05AC` / iPhones) and other incompatible USB peripherals to prevent interruptions during connection setup.
+
 
 ### Auto-Start & Connectivity
 *   **Auto-Connect Priority:** Reorder connection methods via drag-and-drop and enable/disable them individually:
@@ -31,6 +34,12 @@ Select your preferred UI language. The app supports 15+ languages. Changes are a
 *   **Auto-Start on WiFi (v2.2.2+):** Automatically opens the app and attempts to connect when a specific WiFi SSID is detected. Includes a warning for Android 8+ background restrictions.
 *   **Kill on Disconnect (v2.2.0+):** Gracefully closes the app and the foreground service when the phone is disconnected. Prevents battery drain when not in use.
 
+### Backup & Reset (v3.0.0+)
+Allows you to backup, restore, or clear your application settings configuration:
+*   **Export Settings:** Exports your current configuration to a JSON file in your device's storage.
+*   **Import Settings:** Restores configurations from a previously exported JSON file. (Note: Restoring settings that impact the video or audio projection layer will automatically trigger a session restart).
+*   **Reset Settings:** Clears all custom configurations, cached data, and auto-connection states, reverting the app to factory defaults.
+
 
 ## Dark Mode & UI Themes
 
@@ -39,6 +48,7 @@ Choose how the app interface itself looks:
 *   **Clear / Dark / Extreme Dark:** Static themes.
 *   **Auto (Time / GPS):** Switches based on sunrise/sunset.
 *   **Light Sensor / Screen Brightness:** Switches based on hardware ambient light or system brightness. Includes a configurable **Threshold Slider**.
+*   **Car Headlight Signal (ILL+) (v3.0.0+):** Switches between day/night theme automatically based on the vehicle headlight signal state (receives a binary illumination signal from the car's hardware integration).
 *   **Manual Time:** Set specific hours for the theme switch.
 
 ### Visual Options
@@ -48,7 +58,7 @@ Choose how the app interface itself looks:
 
 ### Android Auto Night Mode
 Controls the theme of the projected Android Auto interface:
-*   **Same modes as App Theme:** (Auto, Sensor, Brightness, Manual Time).
+*   **Same modes as App Theme:** (Auto, Sensor, Brightness, Headlight Signal (ILL+), Manual Time).
 *   **AA Monochrome (v2.0.0+):** Desaturates colors during night mode to reduce glare. Features a **Desaturation Level** slider (0% to 100%).
 
 ## Navigation & Safety
@@ -78,6 +88,13 @@ Forces the video projection to fill the entire available screen area, ignoring t
 
 ### Custom Insets (Margins)
 Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for buggy headunits** where system bars overlay the app buttons. Features a **Live Preview** while adjusting.
+
+### Custom Loading Screen (v3.0.0+)
+Customize the loading screen that appears while Android Auto is initializing:
+*   **Media Path:** Select a custom image, GIF, or video file from your device.
+*   **Show Loading Text:** Toggle the visibility of the initialization progress text.
+*   **Keep Aspect Ratio:** Force the selected media to preserve its native aspect ratio instead of stretching.
+*   **Loop Video:** (If video selected) Continuously loops the video while loading.
 
 ### Resolution & DPI
 *   **Resolution:** 480p up to **2160p (4K)** (H.265 required for 1440p+).
@@ -134,6 +151,9 @@ Triggered via the back button or a **2-finger edge gesture** (swipe from left). 
 
 ### Logging
 *   **Log Level:** Adjust verbosity (Info, Debug, Verbose).
+*   **Log Source (v3.0.0+):** Choose the backend source for logs:
+    *   **Logcat:** Standard Android system log buffer. Requires setting up ADB permissions on newer Android versions.
+    *   **Direct File:** Writes application events directly to a log file. Bypasses logcat permission checks, enabling hassle-free logging on modern Android versions.
 *   **Log Capture:** Real-time capture of system and AAP logs.
 *   **Export Logs:** Save logs to a public folder to share with developers.
 
