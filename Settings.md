@@ -15,6 +15,7 @@ Select your preferred UI language. The app supports 15+ languages. Changes are a
 *   **Helper Mode (Recommended):** Tablet waits for a trigger from the **Wireless Helper** app. 
     *   **Strategies:** Wi-Fi Direct (P2P), Shared Wi-Fi, Phone Hotspot, Tablet Hotspot (Passive), Google Nearby (Beta).
     *   **Wait for Wi-Fi:** (Wi-Fi Direct only) Waits for a stable Wi-Fi connection before initiating the P2P handshake. Includes a configurable timeout (5s to 30s).
+    *   **Static BSSID (v3.1.1+):** Manually set the tablet's Wi-Fi Direct interface MAC address (BSSID) if auto-detection is blocked by system permission restrictions (returns `02:00:00:00:00:00`).
     *   **Configure Wireless Helper QR (v3.0.0+):** Generates and displays a QR code containing the tablet's active Hotspot credentials. Scan this QR code using the companion Wireless Helper app on your phone for instant, automatic configuration.
 *   **Native AA (Beta):** Implements the official Android Auto Wireless protocol. Allows phones to find the tablet directly in the Android Auto settings without a helper app.
 *   **Headunit Server:** 

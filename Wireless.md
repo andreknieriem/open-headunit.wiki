@@ -49,6 +49,30 @@ To use **Auto-Scan** or **Manual Mode**, you must enable the native server:
 1.  In HURev Settings, ensure **Wireless Mode** is set to **Helper Mode**.
 2.  In **Wireless Helper** on your phone, set the mode to **Wi-Fi Direct**.
 3.  (v1.5.0+) You can now enter multiple target names if you use different tablets. The default is `HURev`.
+4.  **(v3.1.1+) Static BSSID (Optional):** If your phone fails to auto-detect the tablet due to Android 12+ MAC address restrictions, you can manually find your tablet's P2P BSSID (MAC Address) and enter it in Headunit Revived Settings under **Static BSSID**:
+
+### How to Find the Tablet's P2P BSSID (MAC Address) Manually
+
+*   **Method 1: Using a Wi-Fi Scanner App (Easiest)**
+    1. Start the Wi-Fi Direct group on your tablet.
+    2. Install a free Wi-Fi Analyzer/Scanner app (such as *WiFi Analyzer* by farproc) on your **phone**.
+    3. Run a scan in the app.
+    4. Locate the network starting with `DIRECT-` (e.g., `DIRECT-xx-HURev`). The app will display its BSSID (MAC address) right next to the SSID.
+
+*   **Method 2: From Phone Wi-Fi Connection Details**
+    1. Manually connect your phone to the tablet's Wi-Fi Direct group once.
+    2. On your phone, go to **Settings -> Network & Internet -> Wi-Fi**.
+    3. Tap the settings gear/info icon next to the connected `DIRECT-` network.
+    4. Look for the **BSSID** or **Access Point MAC address** entry.
+
+*   **Method 3: Using ADB (For Developers / Power Users)**
+    1. Connect the tablet to a computer via USB and enable USB Debugging.
+    2. Open a terminal/command prompt and run:
+       ```bash
+       adb shell ip link
+       ```
+    3. Locate the interface named `p2p0` or `p2p-p2p0-0`.
+    4. The MAC address listed next to `link/ether` (e.g., `ee:2b:eb:74:e1:ec`) is your P2P BSSID.
 
 ## Troubleshooting
 
