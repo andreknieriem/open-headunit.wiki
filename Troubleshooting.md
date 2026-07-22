@@ -49,6 +49,11 @@ The video is projected, but the music plays through the phone speakers.
 ### Audio Stuttering
 *   **Solution:** Enable **Use Native SSL** in **Settings -> Debug**. This is significantly faster on older devices. Version 1.12.0 now uses 16KB page-aligned libraries for maximum compatibility.
 
+### Music keeps pausing / stopping (USB & Bluetooth connected)
+*   **Cause:** This is a known issue in Android Auto when connected via USB (or wireless) while simultaneously paired to the car/headunit via Bluetooth. Bluetooth Media audio conflicts with Android Auto's audio stream, causing playback to repeatedly pause.
+*   **Solution:** On your phone, go to **Settings -> Bluetooth**, tap the settings (gear icon) next to your car/headunit connection, and **disable "Media audio" / "Media Playback"** (you can leave "Phone calls" enabled).
+*   **Reference:** This is an Android Auto bug acknowledged in the [Google Support Community](https://support.google.com/androidauto/thread/292803756/music-keeps-pausing-in-android-auto?hl=en).
+
 ## Touch / Input
 
 ### Touch Not Working
