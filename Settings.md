@@ -33,7 +33,9 @@ Select your preferred UI language. The app supports 15+ languages. Changes are a
     *   **Self-Mode:** Launches local Android Auto simulation.
     *   **Single USB:** Automatically connects if only one compatible USB device is found.
 *   **Auto-Start on Bluetooth:** Automatically opens the app when a specific Bluetooth device is connected.
+    *   **Select Bluetooth Adapter (v3.2.0+):** Choose the specific Bluetooth adapter/controller to use for the handshake. Useful for dual Bluetooth systems.
 *   **Auto-Start on WiFi (v2.2.2+):** Automatically opens the app and attempts to connect when a specific WiFi SSID is detected. Includes a warning for Android 8+ background restrictions.
+*   **Reopen on Reconnection (v3.2.0+):** When pressing Exit, the app stays running in the background monitoring USB. If a device reconnects, the app reopens automatically.
 *   **Kill on Disconnect (v2.2.0+):** Gracefully closes the app and the foreground service when the phone is disconnected. Prevents battery drain when not in use.
 
 ### Backup & Reset (v3.0.0+)
@@ -87,6 +89,9 @@ Forces the video projection to fill the entire available screen area, ignoring t
 
 ### Forced Scale (v2.2.0+)
 (SurfaceView only) Manually forces the scaling logic to use the provided dimensions. Useful for displays with non-standard hardware scaling.
+
+### HUD Mode (Horizontal Flip) (v3.2.0+)
+Flips the video display horizontally for windshield reflection projection (Head-Up Display). **Note:** Requires `TextureView` or `GLES20` view mode (does not work with `SurfaceView`).
 
 ### Custom Insets (Margins)
 Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for buggy headunits** where system bars overlay the app buttons. Features a **Live Preview** while adjusting.

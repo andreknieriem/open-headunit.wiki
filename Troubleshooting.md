@@ -10,9 +10,13 @@ The connection is established (audio works), but the screen remains black.
 *   **Solution 1:** Enable **Force Software Decoding** in **Settings -> Video**. 
 *   **Solution 2:** Try changing the **Video Codec** setting from "Auto" to "H.264".
 
-### Distorted Video / Green Artifacts / Pixelation
-*   **Solution 1:** Change the **View Mode** in **Settings -> Graphic** to **GLES20**.
-*   **Solution 2:** Change the **Resolution** in **Settings -> Graphic**. 
+### Green Screen / Distorted Video / Green Artifacts / Pixelation
+A solid green screen appears, or the video stream displays green artifacts, glitches, and heavy pixelation.
+*   **Cause:** Many Android head units or older hardware video decoders cannot properly process H.265 / HEVC streams.
+*   **Solution 1 (Recommended):** Change the **Video Codec** in **Settings -> Video** from "Auto" or "H.265 (HEVC)" to **H.264**.
+*   **Solution 2:** Change the **View Mode** in **Settings -> Graphic** to **GLES20** or **TextureView**.
+*   **Solution 3:** Enable **Force Software Decoding** in **Settings -> Video**.
+*   **Solution 4:** Lower the **Resolution** in **Settings -> Graphic** (e.g., to 720p or 480p). 
 
 ### Video runs at 30 FPS / Feels slow when not interacting
 *   **Design Choice:** This is a built-in battery-saving feature of Android Auto. When you are not actively interacting with the display (e.g., while just viewing the map or driving without touching the screen), Android Auto drops the frame rate to 30 FPS to reduce power usage and heat. It automatically ramps up to 60 FPS as soon as you tap the screen, pan the map, or interact with any UI elements.
