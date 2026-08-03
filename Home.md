@@ -1,6 +1,6 @@
-# Welcome to HeadUnit Revived
+# Welcome to Open Headunit
 
-HeadUnit Revived is an open-source Android Auto head unit emulator for Android.
+Open Headunit is an open-source Android Auto head unit emulator for Android.
 
 **Latest Version: v.3.1.0** (Featuring Native USB Driver, Portrait Layout Adjustments, and Custom Loading Screen Scale)
 

@@ -1,6 +1,6 @@
 # Contributing Translations
 
-Help us make HeadUnit Revived accessible to everyone by contributing translations for your language!
+Help us make Open Headunit accessible to everyone by contributing translations for your language!
 
 ## How to Contribute
 

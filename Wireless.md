@@ -1,6 +1,6 @@
 # Wireless Android Auto
 
-HeadUnit Revived allows you to connect your phone wirelessly via WiFi. In addition to standard network connections, the app now supports **Wi-Fi Direct (P2P)** for a seamless experience without needing a shared hotspot.
+Open Headunit allows you to connect your phone wirelessly via WiFi. In addition to standard network connections, the app now supports **Wi-Fi Direct (P2P)** for a seamless experience without needing a shared hotspot.
 
 ## Prerequisites
 
@@ -46,10 +46,10 @@ To use **Auto-Scan** or **Manual Mode**, you must enable the native server:
 **Note:** This method is often blocked by mobile hotspots. Use **Helper Mode** if you experience connection issues.
 
 ## Wi-Fi Direct (P2P) Setup
-1.  In HURev Settings, ensure **Wireless Mode** is set to **Helper Mode**.
+1.  In OpenHU Settings, ensure **Wireless Mode** is set to **Helper Mode**.
 2.  In **Wireless Helper** on your phone, set the mode to **Wi-Fi Direct**.
-3.  (v1.5.0+) You can now enter multiple target names if you use different tablets. The default is `HURev`.
-4.  **(v3.1.1+) Static BSSID (Optional):** If your phone fails to auto-detect the tablet due to Android 12+ MAC address restrictions, you can manually find your tablet's P2P BSSID (MAC Address) and enter it in Headunit Revived Settings under **Static BSSID**:
+3.  (v1.5.0+) You can now enter multiple target names if you use different tablets. The default is `OpenHU`.
+4.  **(v3.1.1+) Static BSSID (Optional):** If your phone fails to auto-detect the tablet due to Android 12+ MAC address restrictions, you can manually find your tablet's P2P BSSID (MAC Address) and enter it in Open Headunit Settings under **Static BSSID**:
 
 ### How to Find the Tablet's P2P BSSID (MAC Address) Manually
 
@@ -57,7 +57,7 @@ To use **Auto-Scan** or **Manual Mode**, you must enable the native server:
     1. Start the Wi-Fi Direct group on your tablet.
     2. Install a free Wi-Fi Analyzer/Scanner app (such as *WiFi Analyzer* by farproc) on your **phone**.
     3. Run a scan in the app.
-    4. Locate the network starting with `DIRECT-` (e.g., `DIRECT-xx-HURev`). The app will display its BSSID (MAC address) right next to the SSID.
+    4. Locate the network starting with `DIRECT-` (e.g., `DIRECT-xx-OpenHU`). The app will display its BSSID (MAC address) right next to the SSID.
 
 *   **Method 2: From Phone Wi-Fi Connection Details**
     1. Manually connect your phone to the tablet's Wi-Fi Direct group once.

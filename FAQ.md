@@ -3,7 +3,7 @@
 ## General
 
 **Q: Do I need to root my Android Head Unit?**
-**A:** No. HeadUnit Revived works on standard Android installations without root access.
+**A:** No. Open Headunit works on standard Android installations without root access.
 
 **Q: Which Android versions are supported?**
 **A:** The app requires a Head Unit running Android 4.1 (Jelly Bean) or higher. For best performance, Android 9.0+ is recommended.

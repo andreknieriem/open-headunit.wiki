@@ -1,6 +1,6 @@
 # Application Settings
 
-This page provides a detailed explanation of all configuration options in Headunit Revived.
+This page provides a detailed explanation of all configuration options in Open Headunit.
 
 ## General Settings
 
@@ -45,6 +45,20 @@ Allows you to backup, restore, or clear your application settings configuration:
 *   **Reset Settings:** Clears all custom configurations, cached data, and auto-connection states, reverting the app to factory defaults.
 
 
+## Theming & Customization (v3.2.0+)
+
+### Customization Menu (v3.2.0+)
+Customize the visual appearance of the Open Headunit main interface:
+*   **Background Image:** Choose a custom image file (JPG, PNG, WebP) from your device's storage to use as the background for the main home screen. Features an image-only picker, a live background preview, and a *"Reset to Default"* button to easily revert to the default gradient (`bg.png`).
+
+### Custom Loading Screen (v3.0.0+)
+Customize the loading screen that appears while Android Auto is initializing:
+*   **Media Path:** Select a custom image, GIF, or video file from your device.
+*   **Show Loading Text:** Toggle the visibility of the initialization progress text.
+*   **Keep Aspect Ratio:** Force the selected media to preserve its native aspect ratio instead of stretching.
+*   **Scale (v3.1.0+):** Adjust the size/scaling of the loading screen media using a custom scale slider (e.g., to adjust the image or video to fit perfectly on different screens).
+*   **Loop Video:** (If video selected) Continuously loops the video while loading.
+
 ## Dark Mode & UI Themes
 
 ### Application Theme (UI)
@@ -71,7 +85,7 @@ Controls the theme of the projected Android Auto interface:
 If enabled, the tablet's GPS data is shared with the phone to improve accuracy and save phone battery.
 
 ### Navigation Provider
-Headunit Revived registers as a system-wide navigation app. This allows vehicle systems (like BMW iDrive) to recognize it and display directions in instrument clusters or HUDs (if supported).
+Open Headunit registers as a system-wide navigation app. This allows vehicle systems (like BMW iDrive) to recognize it and display directions in instrument clusters or HUDs (if supported).
 
 ### Fake Speed (v2.2.0+)
 If enabled, the app reports a static speed of 10 km/h to the phone. This bypasses "Video Lock" or "Safety Lock" restrictions in many Android Auto apps (like YouTube or video players) while driving.
@@ -95,14 +109,6 @@ Flips the video display horizontally for windshield reflection projection (Head-
 
 ### Custom Insets (Margins)
 Manually adjust Top, Bottom, Left, Right margins (0 to 500px). **Crucial for buggy headunits** where system bars overlay the app buttons. Features a **Live Preview** while adjusting.
-
-### Custom Loading Screen (v3.0.0+)
-Customize the loading screen that appears while Android Auto is initializing:
-*   **Media Path:** Select a custom image, GIF, or video file from your device.
-*   **Show Loading Text:** Toggle the visibility of the initialization progress text.
-*   **Keep Aspect Ratio:** Force the selected media to preserve its native aspect ratio instead of stretching.
-*   **Scale (v3.1.0+):** Adjust the size/scaling of the loading screen media using a custom scale slider (e.g., to adjust the image or video to fit perfectly on different screens).
-*   **Loop Video:** (If video selected) Continuously loops the video while loading.
 
 ### Resolution & DPI
 *   **Resolution:** 480p up to **2160p (4K)** (H.265 required for 1440p+).

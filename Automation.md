@@ -13,17 +13,17 @@ The simplest way to automate the connection is using our companion app:
 
 ## 2. Headless Operation (Helper Mode)
 
-If you use **Wireless Mode: Helper Mode** (Settings -> General), HeadUnit Revived runs a background service on the tablet.
+If you use **Wireless Mode: Helper Mode** (Settings -> General), Open Headunit runs a background service on the tablet.
 *   The service listens for connection requests from your phone.
 *   Once a request is received, the app pops up automatically.
-*   **Tip:** Whitelist HeadUnit Revived in your tablet's "Battery Optimization" or "Auto-Start" settings.
+*   **Tip:** Whitelist Open Headunit in your tablet's "Battery Optimization" or "Auto-Start" settings.
 
 ## 3. Power Users: Tasker / MacroDroid / App Shortcuts
 
 You can trigger actions using Android Intents or the new App Shortcuts (v1.15.0+).
 
 ### App Shortcuts (Easiest for Samsung Modes & Routines)
-Headunit Revived supports static shortcuts that are automatically detected by system automation tools:
+Open Headunit supports static shortcuts that are automatically detected by system automation tools:
 *   **Connect:** Automatically connects to the last known device.
 *   **Disconnect:** Safely ends the current session.
 *   **Exit App:** Safely ends the session, stops all background services, and completely closes the app.

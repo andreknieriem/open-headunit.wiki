@@ -1,6 +1,6 @@
 # Troubleshooting
 
-If you encounter issues while using HeadUnit Revived, try the solutions below.
+If you encounter issues while using Open Headunit, try the solutions below.
 
 ## Video / Screen Issues
 
@@ -25,7 +25,7 @@ A solid green screen appears, or the video stream displays green artifacts, glit
 
 ### Connection Drops Immediately / Broken Pipe
 *   **Improvement in 1.12.0:** We implemented a new handshake logic with **Socket Reuse**. This should eliminate most "Broken Pipe" errors during startup.
-*   **Solution:** Ensure **Battery Optimizations** are disabled for both HeadUnit Revived (Tablet) and Wireless Helper (Phone).
+*   **Solution:** Ensure **Battery Optimizations** are disabled for both Open Headunit (Tablet) and Wireless Helper (Phone).
 
 ### Wireless Connection Fails (Manual Mode)
 *   **Note:** If you are using a **Phone Hotspot** (10.x.x.x networks), manual connection (Port 5277) often fails due to phone-side routing bugs.
@@ -44,8 +44,8 @@ If your wireless connection is established but drops after a few seconds or minu
 
 ### Audio stays on the Phone
 The video is projected, but the music plays through the phone speakers.
-*   **Improvement in 1.14.1:** We implemented `MediaSession` support and proactive audio focus requests. This ensures that HURev has higher priority and prevents other apps on the tablet from blocking the audio stream.
-*   **Solution 1:** In Headunit Revived Settings, try toggling **Use AAC Audio** (OFF is usually more stable).
+*   **Improvement in 1.14.1:** We implemented `MediaSession` support and proactive audio focus requests. This ensures that OpenHU has higher priority and prevents other apps on the tablet from blocking the audio stream.
+*   **Solution 1:** In Open Headunit Settings, try toggling **Use AAC Audio** (OFF is usually more stable).
 *   **Solution 2:** Clear any other music or radio apps from the background on your tablet/headunit device.
 *   **Solution 3:** Check your music app (e.g., Spotify) on the phone. Ensure the output device is set to "This Phone" or "Android Auto" and not redirected to another Bluetooth device.
 *   **Solution 4:** Ensure **Enable Audio Sink** is turned ON in Settings.
@@ -70,7 +70,7 @@ Google has disabled the automatic wireless projection startup for Android 10 and
 
 #### Workaround: Connecting via Wi-Fi Loopback
 
-You can bypass this restriction by starting the built-in Android Auto Headunit Server on your phone and connecting via Wi-Fi mode in Headunit Revived.
+You can bypass this restriction by starting the built-in Android Auto Headunit Server on your phone and connecting via Wi-Fi mode in Open Headunit.
 
 **Step 1: Enable Android Auto Developer Options**
 The standard Android Auto menu hides the advanced tools we need. To unlock them:
@@ -84,9 +84,9 @@ Now that the hidden menu is unlocked:
 2. Select **Start head unit server** from the dropdown menu.
 3. You will see a persistent notification in your status bar confirming that the Android Auto server is running in the background.
 
-**Step 3: Connecting via Wi-Fi Mode in Headunit Revived**
+**Step 3: Connecting via Wi-Fi Mode in Open Headunit**
 Instead of tapping Self-mode on the main screen, we will force the app to connect to the active server using a virtual Wi-Fi loopback connection:
-1. **Configure Settings:** Open Headunit Revived, go to Settings, and make sure your **Wireless Mode** is set to **Headunit Server**.
-2. **Select Wi-Fi:** Go back to the Headunit Revived main screen and tap the **Wi-Fi** button.
+1. **Configure Settings:** Open Open Headunit, go to Settings, and make sure your **Wireless Mode** is set to **Headunit Server**.
+2. **Select Wi-Fi:** Go back to the Open Headunit main screen and tap the **Wi-Fi** button.
 3. **Search for the Server:** The app will start scanning the network (in this case, your phone's internal loopback address).
 4. **Select Your Device:** Your local Android Auto server will pop up in the available connections list. Tap on it, and the Android Auto dashboard will launch successfully!
