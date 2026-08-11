@@ -168,6 +168,7 @@ Triggered via the back button or a **2-finger edge gesture** (swipe from left). 
 *   **Log Source (v3.0.0+):** Choose the backend source for logs:
     *   **Logcat:** Standard Android system log buffer. Requires setting up ADB permissions on newer Android versions.
     *   **Direct File:** Writes application events directly to a log file. Bypasses logcat permission checks, enabling hassle-free logging on modern Android versions.
+*   **Log Storage Location (v3.2.4+):** Choose between **Default (App Storage)** (`getExternalFilesDir`) and **Downloads Folder** (`/sdcard/Download/OpenHeadunitLogs`). Useful for legacy head units where file managers cannot access private app storage.
 *   **Log Capture:** Real-time capture of system and AAP logs.
 *   **Export Logs:** Save logs to a public folder to share with developers.
 
