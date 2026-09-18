@@ -1,7 +1,7 @@
 # Application Settings
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v3.4.0-beta1**.
+describes **v3.4.0**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -65,7 +65,7 @@ the condition goes away, and it is not a setting.
 | Connection mode | 3.2.0 | Basic | always | All | Multi-select of USB, WiFi, Self Mode. Controls which categories the rest of Settings shows. |
 | App Language | 1.13.3 | Basic | always | System Default | UI language. Applied immediately. |
 | Vehicle information | 2.1.1 | Advanced | always | — | Opens the vehicle identity screen. See its own section below. |
-| UI Scale | 2.3.0 | Basic | always | 100% / 100% | Scales the home screen and the settings screen independently, 100 to 150 percent in steps of 10. |
+| UI Scale | 2.3.0 | Basic | always | 100% | Scales menus, dialogs, and text across the application, 100 to 150 percent. Moved to *Theming > Customization* in 3.4.0. |
 | Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
 | Use Native USB Driver | 3.1.0 | Advanced | Android 5.0+, USB mode | Off | Uses libusb for the USB data path instead of Android's USB accessory stack. Fixes instability and random disconnects on some units and cables. Note it still opens the device through Android, so permissions and enumeration are unchanged. |
 
@@ -151,6 +151,7 @@ own wireless settings on the phone. The option is here for when they do.
 |---|---|---|---|---|---|
 | Bluetooth Adapter | 2.3.1 | Advanced | Native mode | bluetooth_manager | Which Bluetooth controller to use for the handshake. Only matters on dual-Bluetooth head units, which have to be told apart by system service name because their MAC addresses are masked. |
 | Ignore the Bluetooth compatibility check | 3.3.1 | Advanced | only on units that look like they have an external Bluetooth module | Off | This unit looks like it keeps Bluetooth on a separate module Android cannot reach, so wireless Android Auto is switched off automatically. Turn this on only if you think that is wrong. Where the check is right, the connection fails silently and the log looks healthy. |
+| External Bluetooth Transport (ZBT) | 3.4.0 | Advanced | unit has an external Bluetooth module | Off | Carries the Native AA Bluetooth handshake directly over this unit's own Bluetooth module via the vendor daemon instead of android.bluetooth. |
 | Connect over network (new AA handshake) | 3.2.2 | Advanced | Native mode | Off | Lets the phone reconnect over WiFi instead of Bluetooth. Renamed in 3.3.1; it was "Modern handshake (version exchange)". |
 | Complete the Bluetooth connection | 3.3.1 | Advanced | Native mode | **On** | Some phones will not start wireless Android Auto until this unit's Bluetooth counts as connected, not merely paired. Turn it off if calls on this device stop working. |
 | Keep the offline VPN up while connected | 3.3.0 | Advanced | GitHub build only | Off | Brings this app's offline VPN up for a Native wireless session, so Android does not route projection traffic over mobile data. Enabling it raises the system VPN consent dialog. Not present in the Play Store build, and it never applies to USB, Headunit Server or Self Mode sessions. |
@@ -180,6 +181,7 @@ own wireless settings on the phone. The option is here for when they do.
 | Auto-Connect Settings | 1.15.0 | Basic | always | — | Opens the auto-connect screen. See its own section below. |
 | Close app on disconnect | 2.1.0 | Advanced | always | Off | Closes the app and its foreground service when Android Auto disconnects, so nothing drains the battery afterwards. Warns you if it conflicts with an auto-start or auto-connect option you have enabled. |
 | Stay in Android Auto during calls | 3.3.0 | Advanced | Self Mode selected | On | Self Mode only. Brings the projection back over the phone's own call screen when a call starts. |
+| OEM App Management | 3.4.0 | Advanced | always | — | Opens the OEM app manager to detect, disable, restore, or automatically close/kill conflicting vendor projection apps (Zlink, AutoKit, SpeedPlay, Carlink) on start via Root or an internal ADB server. |
 
 ## Navigation
 
@@ -305,15 +307,17 @@ memory. *Always* and *Never* do exactly what they say.
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
 | Show Floating Launcher Button | 3.4.0 | Advanced | always | Off | Displays a persistent floating button overlay over Android Auto projection to jump directly back to the car's OEM or custom home launcher. Requires the "Display over other apps" permission. |
-| Button Size | 3.4.0 | Advanced | floating button is on | 50 dp | Adjusts button size (40 dp to 80 dp). |
-| Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency so the button remains unobtrusive. |
+| Button Size | 3.4.0 | Advanced | floating button is on | 50 dp | Adjusts button size (32 dp to 120 dp). |
+| Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency (10% to 100%) so the button remains unobtrusive. |
 | Position X / Y | 3.4.0 | Advanced | floating button is on | 0 / 100 | Resting coordinates of the floating button on the screen. |
+| Android Auto Exit Action | 3.4.0 | Advanced | always | OEM Launcher | What happens when the exit button in Android Auto or the floating button is pressed: **OEM Launcher** (switches to vehicle launcher), **App Home** (returns to Open Headunit home), or **Disconnect** (ends session). |
 
 ## Debug
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Show FPS Counter | 2.0.2 | Advanced | always | Off | Real-time overlay in the top-left during projection, with frame rate, bitrate and decoder latency. |
+| Show Performance Overlay | 3.4.0 | Advanced | always | Off | Real-time overlay during projection, with frame rate (FPS), bitrate throughput and decoder latency. Renamed from Show FPS Counter. |
+| Overlay Position | 3.4.0 | Advanced | performance overlay is on | Left | Sits in the top-left or top-right corner, useful when an OEM status bar or notch covers one side. |
 | Force memory profile | 3.2.6 | Advanced | always | Measure | Overrides the app's own measurement of how much memory this device has, which sets the video buffer budget. Measure, Constrained, Normal, Ample. Applied immediately. |
 | Simulate a slow decoder | 3.3.0 | Advanced | always | Off | Holds each frame for a fixed delay before feeding it to the decoder, to reproduce a slow-decoder fault. Off, 10 ms, 25 ms, 40 ms, 100 ms. Applied immediately. |
 | Video fault injection | 3.2.6 | Advanced | always | Off | Deliberately damages the video stream to test the decoder's recovery. Off, drop first fragment, drop middle fragment, drop last fragment, hide start code, drop middle fragment in reader. Applied immediately. |
@@ -323,6 +327,7 @@ memory. *Always* and *Never* do exactly what they say.
 | Log Source | 3.0.0 | Advanced | always | Logcat | **Logcat:** the Android system buffer, which needs ADB permissions on newer Android versions. **Direct to file:** the app writes its own events straight to a file, which needs no permission. |
 | Log Storage Location | 3.2.3 | Advanced | always | Default (App Storage) | Default keeps logs in the app's private folder; Downloads Folder puts them somewhere a file manager on a legacy head unit can actually reach. Asks for storage permission. |
 | Start Capturing Logs | 2.2.2 | Advanced | always | Off | Begins recording. The row turns into Stop Capturing Logs while it runs. |
+| Copy Logs to Clipboard | 3.4.0 | Advanced | logs captured | — | Copies captured logs to the clipboard with Android 4 Binder size safeguards for quick bug reporting. |
 | Export Logs | 2.2.2 | Advanced | always | — | Saves the captured log somewhere you can attach it to a bug report. |
 | Allow external configuration | 3.4.0 | Advanced | always | Off | When enabled, allows external automation applications (Tasker, MacroDroid, ADB) to change settings remotely via broadcast intents (`AutomationReceiver`). |
 
@@ -563,6 +568,13 @@ Reached from *Settings, Theming*. Applied immediately, no Save button.
 |---|---|---|---|
 | Button Size | 3.3.0 | 100% | Scales the four home buttons, 60 to 120 percent, with a full-screen live preview while you drag. |
 | Reset Button Size | 3.3.0 | — | Back to 100 percent. |
+
+## UI Scale
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| UI Scale | 3.4.0 | 100% | Fine-tunes the overall interface and typography scale (100% to 150%) across menus, dialogs, and settings. Moved from General in 3.4.0. |
+| Reset UI Scale | 3.4.0 | — | Reverts UI Scale to 100 percent. |
 
 ---
 
