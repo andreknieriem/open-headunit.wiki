@@ -1,95 +1,187 @@
-A log is the only way to tell what actually failed. This page shows both ways to capture one: from inside the app, which takes a minute and needs no computer, and with `adb` from a computer, which is the only way to also capture Android Auto's own side of the conversation.
+A log shows what failed. You can capture a log in two ways. Option A uses the app and needs no computer. Option B uses `adb` on a computer. Only Option B also records the Android Auto side of the connection.
 
-## Which one do I need?
+## Which option do I need?
 
-*   **Export from the app** is enough for most reports: black screen, video glitches, audio problems, a connection that drops on a head unit.
-*   **adb from a computer** is needed whenever the question is what **Android Auto itself** decided, and that includes every **Self Mode** report. On Android 13 and newer an app can only read its own log lines, so the in-app export physically cannot contain Android Auto's lines. Only `adb` can.
+*   **Option A** is enough for most problems on the device that runs Open Headunit. Examples are a black screen, bad video, bad audio and a connection that drops.
+*   **Option B** is necessary when we must see what **Android Auto** did. This includes every **Self Mode** problem and most wireless connection problems.
 
-If you are not sure, do the adb one. It contains everything the app export contains, plus the rest.
+On Android 13 and newer, an app can read only its own log lines. Thus the export from the app cannot contain the Android Auto lines. Only `adb` can record them.
+
+If you are not sure, do both options. Do Option A on the device that runs Open Headunit. Do Option B on the phone.
+
+## Which device gets which log?
+
+| Your setup | Device that runs Open Headunit | Phone that runs Android Auto |
+|---|---|---|
+| A head unit or a tablet. The phone connects over WiFi or USB. | Option A | Option B |
+| Self Mode. Open Headunit and Android Auto run on the same phone. | Option B on that phone. Add the Open Headunit number in step 4. | The same phone |
+
+Start each capture **before** you tap the WiFi button or the USB button in Open Headunit. Let the problem continue for approximately one minute. Then stop the capture.
 
 ## Option A: Export from the app
 
-1.  Open Open Headunit, go to **Settings**, and switch to the **Advanced** tab at the top.
-2.  Scroll down to the **Debug** section.
-3.  Tap **Log Level** and choose **Verbose**. Do not choose **Silent**, it turns logging off entirely.
-4.  Tap **Start Capturing Logs**. The row changes to **Stop Capturing Logs** while it records.
-5.  Reproduce the problem.
-6.  Straight afterwards, tap **Export Logs**. A dialog says **Logs Exported** and shows the full path of the file. Tap **Share** and send the `HUR_Log_*.txt` file.
+1.  Open Open Headunit.
+2.  Go to **Settings**.
+3.  Select the **Advanced** tab at the top.
+4.  Scroll down to the **Debug** section.
+5.  Tap **Log Level**.
+6.  Select **Verbose**. Do not select **Silent**, because it stops all logs.
+7.  Tap **Start Capturing Logs**. The row then shows **Stop Capturing Logs**.
+8.  Do the steps that cause the problem.
+9.  Immediately after the problem, tap **Export Logs**. The **Logs Exported** dialog shows the path of the file.
+10. Tap **Share**.
+11. Send the `HUR_Log_*.txt` file.
 
-Two things to know:
+Read these two notes before you start:
 
-*   **Export immediately after the failure.** A capture is capped at 16 MB and older lines are thrown away as it fills, so an export an hour later may no longer contain the moment it broke.
-*   **If Android asks to allow access to device logs, allow it within a few seconds.** The export gives up after 10 seconds and shows "Failed to export logs".
+*   **Export the log immediately after the problem.** The capture holds a maximum of 16 MB. When it is full, the app deletes the oldest lines. An export one hour later can be without the lines of the problem.
+*   **Android can ask you to allow access to the device logs. If it does, allow access in less than 10 seconds.** After 10 seconds, the export stops and shows "Failed to export logs".
 
-While projecting you can also reach **Export Logs** from the Android Auto exit dialog, under **Quick Settings**.
+You can also find **Export Logs** during projection. Open the Android Auto exit dialog, then go to **Quick Settings**.
 
 ## Option B: Capture with adb
 
-This is a one time setup of about ten minutes. After that a capture takes two commands.
+The setup takes approximately 10 minutes and you do it one time. After the setup, a capture needs only a small number of commands.
+
+The capture keeps only the parts of the phone that we need: Android Auto, Bluetooth and WiFi. Thus the file is small, and it does not contain your other apps.
+
+The filter needs **Android 12 or newer** on the phone. For Android 11 or older, see the end of this page.
 
 ### 1. Install the platform tools on your computer
 
-*   **Windows:** download **SDK Platform Tools for Windows** from https://developer.android.com/tools/releases/platform-tools, and unzip it to `C:\platform-tools`. Open that folder in File Explorer, click the address bar, type `cmd` and press Enter. That gives you a Command Prompt already in the right folder.
-*   **macOS:** `brew install --cask android-platform-tools`, or download the macOS zip from the same page and unzip it, then `cd` into the folder in Terminal.
-*   **Linux:** `sudo apt install adb` on Debian or Ubuntu, or the equivalent package on your distribution.
+**Windows:**
 
-On Windows, every command below is typed in that Command Prompt window. On macOS and Linux, type them in Terminal.
+1.  Download **SDK Platform Tools for Windows** from https://developer.android.com/tools/releases/platform-tools.
+2.  Unzip the file to `C:\platform-tools`.
+3.  Open that folder in File Explorer.
+4.  Click the address bar.
+5.  Type `cmd` and push Enter. A Command Prompt window opens in that folder.
+
+**macOS:** Run `brew install --cask android-platform-tools`. If you do not use Homebrew, do these steps:
+
+1.  Download the macOS zip from the same page.
+2.  Unzip the file.
+3.  In Terminal, use `cd` to go into the folder.
+
+**Linux:** On Debian or Ubuntu, run `sudo apt install adb`. On other distributions, install the equivalent package.
+
+**On Windows, do not use PowerShell.** PowerShell changes the commands below and saves the file in a format that is hard to search. Type all the commands in the Command Prompt window. On macOS and Linux, type the commands in Terminal.
 
 ### 2. Turn on USB debugging on the phone
 
-1.  **Settings -> About phone**, tap **Build number** seven times until it says you are now a developer.
-2.  Go back to **Settings -> System -> Developer options** and turn on **USB debugging**.
+1.  Go to **Settings -> About phone**.
+2.  Tap **Build number** seven times. The phone then tells you that you are a developer.
+3.  Go to **Settings -> System -> Developer options**.
+4.  Turn on **USB debugging**.
 
-### 3. Connect the phone and check it is seen
+### 3. Connect the phone and make sure that the computer sees it
 
-Plug the phone into the computer, then run:
+1.  Connect the phone to the computer with a USB cable.
+2.  Run this command:
 
-```
-adb devices
-```
+    ```
+    adb devices
+    ```
 
-The phone shows a dialog asking to allow USB debugging from this computer. Tick "always allow" and accept it. The command should then list your phone with the word `device` next to it. If it says `unauthorized`, the dialog was not accepted yet.
+3.  On the phone, a dialog asks you to allow USB debugging from this computer. Select "always allow".
+4.  Accept the dialog.
+
+The command then shows your phone with the word `device`. If it shows `unauthorized`, you did not accept the dialog yet.
 
 ### Important for Self Mode: do not touch the cable during the capture
 
-Android Auto ends a Self Mode session whenever the phone's USB port changes state, whatever you plug in or unplug. This is Android Auto's own behaviour, not the app's, so plugging the cable in halfway through will kill the very session you are trying to record.
+Android Auto stops a Self Mode session each time the USB port of the phone changes state. Any cable that you connect or disconnect causes this. This is how Android Auto works, not how the app works. Thus, if you connect the cable during the session, the session that you want to record stops.
 
-Plug the cable in **before** you start Self Mode, and leave it completely alone until the capture is finished.
+**Connect the cable before you start Self Mode.** Do not touch the cable until the capture is complete.
 
-If your phone runs Android 11 or newer you can avoid the cable entirely with **Wireless debugging**, in the same **Developer options** screen:
+If the phone has Android 11 or newer, you can use **Wireless debugging** and no cable. It is in the same **Developer options** screen:
 
-1.  Turn on **Wireless debugging** and tap **Pair device with pairing code**. It shows an IP address, a port and a six digit code.
-2.  On the computer: `adb pair 192.168.1.50:37123` using the numbers it shows, then type the code.
-3.  Then connect using the IP and port from the main Wireless debugging screen, which is a **different** port: `adb connect 192.168.1.50:41234`.
+1.  Turn on **Wireless debugging**.
+2.  Tap **Pair device with pairing code**. The phone shows an IP address, a port and a six digit code.
+3.  On the computer, run `adb pair` with the IP address and port that the phone shows. For example: `adb pair 192.168.1.50:37123`
+4.  Type the six digit code.
+5.  Look at the main Wireless debugging screen. It shows the IP address and a **different** port.
+6.  Run `adb connect` with that IP address and port. For example: `adb connect 192.168.1.50:41234`
 
-### 4. Record the log
+### 4. Find the Android Auto number
 
-Windows users: use **Command Prompt**, not PowerShell. PowerShell saves the file in a format that is hard to search afterwards.
+Each app on the phone has a number, its user id. The capture uses these numbers to keep only the lines that we need. The Android Auto number is different on each phone.
 
-```
-adb logcat -c
-adb logcat -b all -v threadtime > ohu-log.txt
-```
+1.  Run this command:
 
-The first command clears out old lines so the file starts clean. The second one starts recording and looks like it has frozen. That is correct, it is writing to the file.
+    ```
+    adb shell pm list packages -U com.google.android.projection.gearhead
+    ```
 
-If your device rejects `-b all`, use this instead:
+2.  The command shows a line like `package:com.google.android.projection.gearhead uid:10234`. Write down the number after `uid:`.
+3.  **Self Mode only:** Open Headunit runs on the same phone, so also find its number. Run this command and write down the number after `uid:`:
 
-```
-adb logcat -b main -b system -b events -v threadtime > ohu-log.txt
-```
+    ```
+    adb shell pm list packages -U com.andrerinas.headunitrevived
+    ```
 
-### 5. Attach the file
+If a command shows nothing, that app is not installed on this phone.
 
-`ohu-log.txt` is in the folder you ran the command from. Attach it to your issue or discussion as a file. GitHub accepts up to 25 MB per attachment, so zip it first if it is larger.
+### 5. Start the capture
+
+1.  Write the second command below with your numbers. Replace `10234` with the Android Auto number from step 4.
+2.  **Self Mode only:** Add the Open Headunit number after the Android Auto number. Use a comma and no spaces, for example `--uid=10234,10456,1000,1002,1010`.
+3.  Run the two commands:
+
+    ```
+    adb logcat -c
+    adb logcat -b main -b system -b events -b crash -v threadtime --uid=10234,1000,1002,1010 > phone-log.txt
+    ```
+
+    The first command removes the old lines. The second command starts the capture. The window then shows no change. This is correct, because the command writes to the file.
+
+4.  Do the steps that cause the problem.
+5.  After the problem occurs, wait approximately one minute.
+6.  Push **Ctrl+C**. The capture stops.
+
+The numbers after `--uid` are these. The file gets nothing else from the phone.
+
+| Number | What it is |
+|---|---|
+| Your number from step 4 | Android Auto. For Self Mode, also Open Headunit. |
+| `1000` | The Android system. It decides which WiFi network the phone connects to. |
+| `1002` | Bluetooth |
+| `1010` | The WiFi helper programs, for example `wificond` |
+
+### 6. Attach the file
+
+The file `phone-log.txt` is in the folder where you ran the commands.
+
+1.  Attach `phone-log.txt` to your issue or discussion.
+2.  If you also did Option A, attach the Open Headunit log too.
+
+GitHub accepts a maximum of 25 MB for each file. If a file is larger, zip it first.
 
 ## What is in the log
 
-An adb capture records the whole phone, not just Open Headunit, so it can contain your WiFi network names, your phone's name, and the names of apps installed on it. There is nothing useful you can strip out by hand without breaking it. Attach it as a file rather than pasting it into a comment, and skip it entirely if you would rather not share that.
+The filtered log from step 5 contains only Android Auto, the Android system, Bluetooth and WiFi. It still contains these items:
+
+*   The names of WiFi networks near you.
+*   The name of your phone.
+*   The names of your paired Bluetooth devices.
+
+On Android 11 or older, the log contains all of the phone, and also the names of the apps on it.
+
+If you remove lines by hand, the log becomes useless to us. Attach the log as a file. Do not paste it into a comment. If you do not want to share this data, do not send the log.
 
 ## If the capture does not work
 
-*   **`adb devices` lists nothing.** Change the phone's USB mode from "Charging" to **File transfer**. On Windows, install the Google USB Driver or your phone maker's USB driver.
-*   **It says `unauthorized`.** The allow dialog on the phone was not accepted. Run `adb kill-server`, unplug, plug back in, and accept it.
-*   **It says `offline`.** Unplug and replug, then run `adb devices` again.
-*   **The file is empty.** Some manufacturer ROMs, mostly on older phones and head units, restrict the logging service. That is the device, not your Android version and not the app, and there is no way around it from the app side.
+*   **`adb devices` shows no device.** Change the USB mode of the phone from "Charging" to **File transfer**. On Windows, also install the Google USB Driver or the USB driver from the maker of your phone.
+*   **`adb devices` shows `unauthorized`.** You did not accept the dialog on the phone. Do these steps:
+    1.  Run `adb kill-server`.
+    2.  Disconnect the cable.
+    3.  Connect the cable again.
+    4.  Accept the dialog on the phone.
+*   **`adb devices` shows `offline`.** Disconnect the cable and connect it again. Then run `adb devices` again.
+*   **`logcat` does not accept `--uid`.** The filter needs Android 12 or newer. On an older phone, use this command in step 5 instead: `adb logcat -b main -b system -b events -v threadtime > phone-log.txt`
+*   **`pm list packages -U` shows no `uid:`.** Run this command, and use the number after `userId=`: `adb shell "dumpsys package com.google.android.projection.gearhead | grep -m1 userId"`
+*   **The file is empty or almost empty.** Do these checks:
+    1.  Make sure that the Android Auto number is in `--uid`, with commas and no spaces.
+    2.  Make sure that you used Command Prompt, not PowerShell.
+
+    Some ROMs from device makers also limit the log service. This occurs mostly on old phones and head units. The cause is the device, not the app, and the app cannot prevent it.
