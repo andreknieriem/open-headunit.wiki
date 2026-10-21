@@ -1,7 +1,7 @@
 # Application Settings
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v3.4.0**.
+describes **v3.5.0**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
@@ -64,6 +64,7 @@ the condition goes away, and it is not a setting.
 | Permissions | 3.2.0 | Advanced | always | — | Opens the permissions checklist. See its own section below. |
 | Connection mode | 3.2.0 | Basic | always | All | Multi-select of USB, WiFi, Self Mode. Controls which categories the rest of Settings shows. |
 | App Language | 1.13.3 | Basic | always | System Default | UI language. Applied immediately. |
+| Check for updates | 3.5.0 | Basic | always | — | Checks on-demand whether a newer version of Open Headunit is available on GitHub and allows downloading/installing the release APK. |
 | Vehicle information | 2.1.1 | Advanced | always | — | Opens the vehicle identity screen. See its own section below. |
 | UI Scale | 2.3.0 | Basic | always | 100% | Scales menus, dialogs, and text across the application, 100 to 150 percent. Moved to *Theming > Customization* in 3.4.0. |
 | Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
@@ -142,6 +143,9 @@ own wireless settings on the phone. The option is here for when they do.
 | WiFi Direct band | 3.3.0 | Basic | WiFi Direct transport | Auto | Auto asks for 5 GHz and falls back to 2.4 GHz, and on Android 9 and older asks for a 5 GHz channel first. |
 | 5 GHz channel | 3.3.1 | Basic | band is not 2.4 GHz only | Automatic | As above. Automatic, 36, 40, 44, 48, 149. |
 | Keep the same WiFi Direct network | 3.3.1 | Advanced | WiFi Direct transport | **On** | Asks for the group with the same name and password every time, so the phone can rejoin a network it already knows instead of treating each session as a first-time setup. |
+| WiFi Direct name and password | 3.5.0 | Advanced | WiFi Direct transport | Chosen by app | Customize the network name and passphrase used for the WiFi Direct group on Android 10+ (API 29+). Changing the password rotates the SSID automatically. |
+| Details of the network your phone is offered | 3.5.0 | Advanced | WiFi Direct transport | — | Displays the active network name, password, and BSSID MAC address offered to the phone, with one-tap clipboard copy and diagnostic hints. |
+| Static BSSID (WiFi Direct) | 3.5.0 | Advanced | WiFi Direct transport | Auto | Sets the Wi-Fi Direct interface MAC address (BSSID) by hand when system permissions mask it. Separated from Hotspot BSSID. |
 | New WiFi Direct network identity | 3.3.1 | Advanced | previous row is on | Chosen at the next connection | Rotates the kept name and password together. Use it if the phone has a stale profile for this unit. Never change one without the other: a same-name, different-password network is the one combination that breaks a phone's saved profile. |
 | Leave this unit's WiFi network while connecting | 3.3.1 | Advanced | Android 14 or older, WiFi Direct transport | Off | Disconnects this head unit from its own WiFi just before the group is created, for radios that cannot hold both at once. Needs the "display over other apps" permission on this Android version, and is greyed out until you grant it. |
 
@@ -152,9 +156,10 @@ own wireless settings on the phone. The option is here for when they do.
 | Bluetooth Adapter | 2.3.1 | Advanced | Native mode | bluetooth_manager | Which Bluetooth controller to use for the handshake. Only matters on dual-Bluetooth head units, which have to be told apart by system service name because their MAC addresses are masked. |
 | Ignore the Bluetooth compatibility check | 3.3.1 | Advanced | only on units that look like they have an external Bluetooth module | Off | This unit looks like it keeps Bluetooth on a separate module Android cannot reach, so wireless Android Auto is switched off automatically. Turn this on only if you think that is wrong. Where the check is right, the connection fails silently and the log looks healthy. |
 | External Bluetooth Transport (ZBT) | 3.4.0 | Advanced | unit has an external Bluetooth module | Off | Carries the Native AA Bluetooth handshake directly over this unit's own Bluetooth module via the vendor daemon instead of android.bluetooth. |
-| Connect over network (new AA handshake) | 3.2.2 | Advanced | Native mode | Off | Lets the phone reconnect over WiFi instead of Bluetooth. Renamed in 3.3.1; it was "Modern handshake (version exchange)". |
-| Complete the Bluetooth connection | 3.3.1 | Advanced | Native mode | **On** | Some phones will not start wireless Android Auto until this unit's Bluetooth counts as connected, not merely paired. Turn it off if calls on this device stop working. |
-| Keep the offline VPN up while connected | 3.3.0 | Advanced | GitHub build only | Off | Brings this app's offline VPN up for a Native wireless session, so Android does not route projection traffic over mobile data. Enabling it raises the system VPN consent dialog. Not present in the Play Store build, and it never applies to USB, Headunit Server or Self Mode sessions. |
+| Connect through FYT external Bluetooth module | 3.5.0 | Advanced | unit has an external Bluetooth module | Off | Experimental. For FYT units (e.g. DUDUAUTO on DUDUOS) whose phone pairs for calls with a separate Bluetooth module. Carries the wireless handshake over `/dev/auto_serial`. Requires disabling stock Car Link (`pm disable-user com.syu.carlink`). |
+| Re-measure the Bluetooth wake | 3.5.0 | Advanced | Native mode | — | Re-evaluates whether cycling this unit's Bluetooth hands-free link to wake Android Auto is safe or destructive, unblocking auto-wake if it was held back. |
+| Keep the phone's Media audio on over USB | 3.5.0 | Advanced | USB mode | Off | Prevents Android Auto from disabling the phone's Bluetooth Media audio for this head unit during a USB session. |
+| Keep the offline VPN up while connected | 3.3.0 | Advanced | GitHub build only | Off | Brings this app's offline VPN up for a Native wireless session, so Android does not route projection traffic over mobile data. Enabling it raises the system VPN consent dialog. Released automatically once the session is up. |
 
 ### Wireless Mode: Headunit Server
 
@@ -266,6 +271,7 @@ always reach Android Auto.
 | Pause Other Audio During Playback | 3.2.4 | Advanced | Audio Sink on | Automatic | Whether Android Auto playback takes system audio focus, which silences other sources such as a built-in FM radio. Automatic, Always, or Never. |
 | Audio Streams | 3.3.0 | Basic | always | — | Opens the per-channel routing screen. See its own section below. |
 | Use AAC Audio | 1.8.0 | Advanced | always | Off | Requests compressed audio instead of PCM to save wireless bandwidth. Experimental. |
+| AAudio output (experimental) | 3.5.0 | Advanced | Android 8.0+ | Off | Low-latency media audio output backend using the Android NDK AAudio API instead of Java AudioTrack. Automatically falls back to AudioTrack if unavailable on the device. |
 | Hardware DSP Equalizer Trigger | 3.2.0 | Advanced | always | Off | Attaches a dummy equalizer effect to the audio session to force hardware DSP routing on head units that need it. Leave it off if you use ViPER4Android or similar. Needs a reconnect. |
 | AA now playing on media session | 2.2.1 | Advanced | always | Off | Mirrors the phone's track title, artist, duration and album art into this device's system media session and notification, so a dashboard or lock screen can show it. |
 | Auto-resume playback on reconnect | 3.3.1 | Advanced | always | Off | If music was playing when a connection dropped, resumes it automatically when the phone comes back within 60 seconds. |
@@ -293,7 +299,7 @@ memory. *Always* and *Never* do exactly what they say.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Export settings | 3.0.0 | Advanced | always | — | Saves a JSON backup. Offers a file picker, the Downloads folder, the app's own backup folder, or a share sheet, depending on your Android version. |
+| Export settings | 3.0.0 | Advanced | always | — | Saves a JSON backup. Redacts sensitive credentials (Wi-Fi passwords, BSSID overrides). Offers a file picker, Downloads folder, app backup folder, or share sheet. |
 | Import settings | 3.0.0 | Advanced | always | — | Restores from a backup, from a picker, Downloads, or the app backup folder. Restoring anything that affects video or audio restarts the session. |
 
 ## Reset
@@ -306,9 +312,13 @@ memory. *Always* and *Never* do exactly what they say.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
+| Use as Car Launcher | 3.5.0 | Basic | always | Off | Registers Open Headunit as a system Home screen app (CarLauncherAlias), opening when the car or head unit Home button is pressed. |
+| Default Home App | 3.5.0 | Basic | Use as Car Launcher is on | Not set | Shows current default launcher status (Active / Not set) and opens the system role chooser to set Open Headunit as default. |
 | Show Floating Launcher Button | 3.4.0 | Advanced | always | Off | Displays a persistent floating button overlay over Android Auto projection to jump directly back to the car's OEM or custom home launcher. Requires the "Display over other apps" permission. |
+| Connection Status Indicator | 3.5.0 | Advanced | floating button is on | Off | Fades the floating button to Disconnected Opacity when no phone is connected, and returns to normal Opacity while connected. At 0% disconnected opacity, the button is hidden and lets taps through. |
 | Button Size | 3.4.0 | Advanced | floating button is on | 50 dp | Adjusts button size (32 dp to 120 dp). |
-| Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency (10% to 100%) so the button remains unobtrusive. |
+| Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency while connected (10% to 100%). |
+| Disconnected Opacity | 3.5.0 | Advanced | connection status indicator is on | 30% | Transparency of the floating button when no phone is connected (0% to 100%). |
 | Position X / Y | 3.4.0 | Advanced | floating button is on | 0 / 100 | Resting coordinates of the floating button on the screen. |
 | Android Auto Exit Action | 3.4.0 | Advanced | always | OEM Launcher | What happens when the exit button in Android Auto or the floating button is pressed: **OEM Launcher** (switches to vehicle launcher), **App Home** (returns to Open Headunit home), or **Disconnect** (ends session). |
 
@@ -316,8 +326,7 @@ memory. *Always* and *Never* do exactly what they say.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Show Performance Overlay | 3.4.0 | Advanced | always | Off | Real-time overlay during projection, with frame rate (FPS), bitrate throughput and decoder latency. Renamed from Show FPS Counter. |
-| Overlay Position | 3.4.0 | Advanced | performance overlay is on | Left | Sits in the top-left or top-right corner, useful when an OEM status bar or notch covers one side. |
+| Performance overlay | 3.5.0 | Advanced | always | — | Opens the performance overlay sub-screen to choose corner position and toggle individual metric lines (FPS, CPU, Temperature, Frame age). Replaces the old inline toggle. |
 | Force memory profile | 3.2.6 | Advanced | always | Measure | Overrides the app's own measurement of how much memory this device has, which sets the video buffer budget. Measure, Constrained, Normal, Ample. Applied immediately. |
 | Simulate a slow decoder | 3.3.0 | Advanced | always | Off | Holds each frame for a fixed delay before feeding it to the decoder, to reproduce a slow-decoder fault. Off, 10 ms, 25 ms, 40 ms, 100 ms. Applied immediately. |
 | Video fault injection | 3.2.6 | Advanced | always | Off | Deliberately damages the video stream to test the decoder's recovery. Off, drop first fragment, drop middle fragment, drop last fragment, hide start code, drop middle fragment in reader. Applied immediately. |
@@ -517,6 +526,7 @@ Automatic to use the device's own density.
 |---|---|---|---|
 | Automatic | 1.3.0 | On | Uses the device density, which the row shows. |
 | DPI | 1.3.0 | device density | A typed value, with S, M, L and XL presets and an animated preview of the result. |
+| Override minimum density floor | 3.5.0 | Off | Allows picking a high DPI that results in a canvas smaller than Android Auto's standard 748x450 dp minimum floor (or below 730 dp in portrait orientation where Google Maps might ignore touches). |
 
 The screen warns in red when the resolution you chose is higher than your panel, naming the
 resolution it is actually limited to and confirming that the DPI is calculated for that.
@@ -628,6 +638,23 @@ everywhere.
 
 ---
 
+# Performance overlay
+
+Reached from *Settings, Debug*. Has a Save button.
+
+Configures the real-time telemetry overlay displayed during projection.
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| Show Performance Overlay | 3.4.0 | Off | Master switch to show or hide the overlay. |
+| Overlay Position | 3.4.0 | Left | Sits in the top-left or top-right corner. |
+| FPS | 3.5.0 | On | Displays real-time decoding and rendering frame rate. |
+| CPU | 3.5.0 | On | Displays application and system processor utilization. |
+| Temperature | 3.5.0 | On | Displays device temperature telemetry (TEMP). |
+| Frame age | 3.5.0 | On | Displays render latency / age delta of frames from decoder to screen (FRAME). |
+
+---
+
 # Exiting and Picture-in-Picture
 
 Not settings, but the two things people look for on this page.
@@ -636,4 +663,8 @@ Picture-in-Picture works on Android 8.0 and newer, and keeps Android Auto in a s
 you use something else, such as the car's own radio app.
 
 The exit dialog is raised by the Back button or a two-finger swipe in from the left edge, and
-offers Stop Connection, Enter PiP, and Move to Background.
+offers:
+* **Stop Connection** (ends session cleanly)
+* **End Session, Stay Ready** (ends projection session but keeps WiFi Direct group alive so the phone can reconnect automatically)
+* **Enter PiP** (switches to Picture-in-Picture window)
+* **Move to Background** (minimizes app to background)
