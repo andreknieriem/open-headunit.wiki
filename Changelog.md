@@ -1,5 +1,49 @@
 # Changelog
 
+## v.4.0.0
+- **New Home Screen & Settings:**
+  - **New Homescreen:** Driver bar and a smart main button, favorites under the card on 16:9 units, drawer tabs for shortcuts, and a status pill that hides during a session (thanks to @andrecuellar).
+  - **Home Widgets:** A separate switch for the widgets, and a panel opacity slider.
+  - **Settings Redesign:** The screen moves to Material 3 with a blue accent (thanks to @andrecuellar).
+  - **Help on Every Setting:** A (?) after a row's name opens its help text, and search also matches the help.
+  - **Sections Ordered by Use:** General comes first, UI joins Theming, and Reset joins Backup. In landscape, the section rail folds to its icons.
+  - **One Bluetooth Choice:** The Native AA Bluetooth routes are one row, **Bluetooth your phone pairs with**, in one Bluetooth group under Wireless Connection.
+  - **Setup Wizard:** Tests the decoder before it recommends settings (thanks to @andrecuellar).
+  - **Status Pill:** Stops saying Android Auto is starting when nothing is (thanks to @andrecuellar).
+  - **Fake Speed Removed:** The switch did nothing (thanks to @teodortomas).
+- **Gestures, Night Overlay & Device Settings:**
+  - **Night Overlay & Gesture Settings:** New settings, with ILL+ calibration for the car_mode signal (thanks to @Anton111111).
+  - **Two-Finger Gestures:** Kept off Android Auto, with edge taps, a two-finger swipe down, a dimmer and more overlay settings (thanks to @o-jcardenass and @Anton111111).
+  - **Device-Specific Settings:** Support for Adayo (Haval) head units (thanks to @Anton111111).
+  - **Exit Dialog Scaling:** The exit dialog has its own scale (thanks to @Anton111111).
+- **Native Wireless Android Auto & Network Resilience:**
+  - **Faster Native AA:** Native AA connects faster.
+  - **Bluetooth Relay (ESP32):** Native Mode can run its Bluetooth handshake through an original ESP32 (thanks to @kendrickkim).
+  - **ZJ Bluetooth Socket:** Carries the handshake on Unisoc units with `/dev/socket/zj_bt_socket` (thanks to @justme-justus).
+  - **HCT Bluetooth Bridges:** Supports confirmed bridges without root, and keeps owned WPP channels across a projection Exit (thanks to @emotionbug).
+  - **WiFi Direct Recovery:** Detects a wedged P2P stack and offers a WiFi restart, and remembers a unit that refuses every banded group (thanks to @mark-alexander-hub).
+  - **Wi-Fi Scan Pause:** Optional pause of automatic searches during wireless sessions with Shizuku (thanks to @emotionbug).
+  - **Hotspot Auto-Enable:** Starts tethering once, so it no longer tears down its own access point (thanks to @Duzttt).
+  - **Bluetooth Auto-Disconnect:** Ends the session when the phone closes the held channel (thanks to @mohammed-just).
+  - **Bluetooth Robustness:** Opens on units without a Bluetooth manager, checks ZBT reachability without activating the module, and applies the XYAuto media policy during wireless projection (thanks to @emotionbug).
+- **USB:**
+  - **Permission Dialog:** Stops the dialog that came back on every connect, lets a plug-in leave the phone alone, and recovers a lost link.
+  - **Dongles:** Resolves dongle AOA switching.
+- **Automation:**
+  - **New Commands:** End the session when the charger is removed, turn the screen off and on, and connect a phone by name or MAC.
+- **Video, Audio & Protocol:**
+  - **Bundled FFmpeg:** Adds H.264 support, with less decoder polling and safer recovery (thanks to @emotionbug).
+  - **Projection:** Keeps the decoder through a short cover (thanks to @andrecuellar), and fills the screen with a SurfaceView below Android 7.
+  - **Display:** Automatic DPI sizes to the panel, and system insets are respected (insets thanks to @emotionbug).
+  - **Audio:** Less renderer work, independent music correction, and steady microphone ownership (thanks to @emotionbug). Tap a channel's percentage to type a value, with a ceiling of 250% (thanks to @teodortomas).
+  - **AAP:** Sends one version request over TCP, and keeps media and navigation updates off the receive path with frame boundaries preserved during handshake (thanks to @emotionbug).
+- **Older Android & Other:**
+  - **Android 4.x:** GPS location resends and Self-ADB stay compatible (thanks to @emotionbug), with crash fixes for ROMs without `Activity.isDestroyed` and for the WiFi restart switch and OEM app dialog on Android 4.2.
+  - **Performance Overlay:** Shows the head unit's battery, free memory and WiFi signal.
+  - **Updates:** Offers only a release whose APK is uploaded.
+  - **Logs:** Captures are named `OHU_Log_` instead of `HUR_Log_` (thanks to @teodortomas).
+  - **Translations:** Every locale rewritten against Android's own translations, and the Wi-Fi scan and Bluetooth relay screens translated.
+
 ## v.3.5.0
 - **Car Launcher Mode & App Drawer:**
   - **Use as Car Launcher:** Option to register Open Headunit as the vehicle's Android Home launcher (`CarLauncherAlias`), automatically launching when the physical or virtual Home button is pressed without requiring background start workarounds. Includes role prompt management and status display.

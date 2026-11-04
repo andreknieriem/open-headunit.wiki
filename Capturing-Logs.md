@@ -30,7 +30,7 @@ Start each capture **before** you tap the WiFi button or the USB button in Open 
 8.  Do the steps that cause the problem.
 9.  Immediately after the problem, tap **Export Logs**. The **Logs Exported** dialog shows the path of the file.
 10. Tap **Share**.
-11. Send the `HUR_Log_*.txt` file.
+11. Send the `OHU_Log_*.txt` file (`HUR_Log_*.txt` on builds before 4.0.0).
 
 Read these two notes before you start:
 

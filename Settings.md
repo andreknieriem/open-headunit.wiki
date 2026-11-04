@@ -1,14 +1,14 @@
 # Application Settings
 
 Every configuration option in Open Headunit, in the order the app presents them. This page
-describes **v3.5.0**.
+describes **v4.0.0**.
 
 The `Since` column is the release an option first shipped in. If an option below is missing from
 your build, check that column first.
 
 ## Before you start: what decides which options you see
 
-Three things hide options, and all three catch people out.
+Four things hide options, and all four catch people out.
 
 **Basic and Advanced tabs.** The Settings screen opens on **Basic**, which shows a curated subset.
 Most of what follows is on **Advanced**. Every table below marks which tab a row appears on. The
@@ -18,9 +18,9 @@ search box at the top searches both tabs at once.
 Mode. It hides whole categories of settings you have said you do not use:
 
 * the entire **Wireless Connection** category needs WiFi selected
-* **Use Native USB Driver** and the USB auto-start rows need USB
+* **Use Native USB Driver**, **Detect plugged-in phones/AA dongles** and the USB auto-start rows need USB
 * **Stay in Android Auto during calls** needs Self Mode
-* **Gps for navigation** is hidden when Self Mode is the only mode selected
+* **Use this unit's GPS in Android Auto** is hidden when Self Mode is the only mode selected
 
 Selecting nothing means everything is shown.
 
@@ -28,19 +28,24 @@ Selecting nothing means everything is shown.
 wireless mode, and several only for one network transport within that mode. The tables below say
 which.
 
+**Help buttons.** Many rows show a (?) after the name. Tap the (?) to open the help text for that
+row. A tap on the (?) never changes the row. Search also matches help text, so you can search for
+what a row does. Some screens have a (?) in the toolbar that explains the whole screen.
+
 ## Saving
 
 Screens do not all behave the same way, and this surprises people.
 
 * **Save button:** Settings (main), Dark Mode, Auto-start, Auto-Connect, Vehicle information,
-  Audio Streams, Microphone, Pixel density. Nothing is written until you press Save.
+  Audio Streams, Microphone, Pixel density, Performance overlay. Nothing is written until you press
+  Save.
 * **Applied immediately, no Save button:** Loading screen, Customization, Locations, Quick
-  Settings.
+  Settings, Gestures, Bluetooth relay (ESP32), Device-Specific Settings, Pause automatic Wi-Fi
+  searches.
 * **Applied immediately even though the screen has a Save button:** on the main Settings screen,
-  Connection mode, Screen mode, Screen orientation, Custom Insets, UI Scale, Keep the same WiFi
-  Direct network, New WiFi Direct network identity, Leave this unit's WiFi network while
-  connecting, Keep the offline VPN up while connected, Lower video on a 2.4 GHz-only radio,
-  Request decoder low-latency mode, and every row in the Debug category.
+  Connection mode, Screen mode, Screen orientation, Custom Insets, New WiFi Direct network
+  identity, Re-measure the Bluetooth wake, and every row in the Debug category except Performance
+  overlay.
 
 The button reads **Save (Reconnect needed)** instead of **Save** when a change cannot take effect
 until the projection session restarts.
@@ -60,15 +65,15 @@ the condition goes away, and it is not a setting.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Auto-Optimize Settings | 1.15.1 | Basic | always | — | Runs the system check and recommends a resolution, DPI and video codec for your hardware. Start here for a black screen or wrongly sized UI. |
+| Auto-Optimize Settings | 1.15.1 | Basic | always | — | Opens the setup wizard again. It covers connection, video, display, audio, start-up, launcher, GPS and vehicle steps. It saves each step when you leave it. Start here for a black screen or wrongly sized UI. |
 | Permissions | 3.2.0 | Advanced | always | — | Opens the permissions checklist. See its own section below. |
-| Connection mode | 3.2.0 | Basic | always | All | Multi-select of USB, WiFi, Self Mode. Controls which categories the rest of Settings shows. |
+| Connection mode | 3.2.0 | Basic | always | All | Multi-select of USB, WiFi, Self Mode. Controls which categories the rest of Settings shows. Applied immediately. |
 | App Language | 1.13.3 | Basic | always | System Default | UI language. Applied immediately. |
-| Check for updates | 3.5.0 | Basic | always | — | Checks on-demand whether a newer version of Open Headunit is available on GitHub and allows downloading/installing the release APK. |
 | Vehicle information | 2.1.1 | Advanced | always | — | Opens the vehicle identity screen. See its own section below. |
-| UI Scale | 2.3.0 | Basic | always | 100% | Scales menus, dialogs, and text across the application, 100 to 150 percent. Moved to *Theming > Customization* in 3.4.0. |
-| Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
+| Head unit Bluetooth address | 1.0.0 | Advanced | always | Not Set | This head unit's own Bluetooth address, which the phone uses to recognise it in every connection mode. Leave it empty to detect it. Type it where Android returns a masked address. The dialog also holds the checkbox **Keep the phone's Media audio on over USB**. It stops Android Auto from turning off the phone's Bluetooth Media audio in a USB session. Phone calls may then stay on the phone. |
+| Detect plugged-in phones/AA dongles | 2.2.2 | Basic | USB mode | On | Lets Android offer Open Headunit when a phone or Android Auto dongle is plugged in, and remember your choice. Off: Android does not offer it, so use the USB button and answer a dialog each time. Earlier builds listed it in Auto-start settings. |
 | Use Native USB Driver | 3.1.0 | Advanced | Android 5.0+, USB mode | Off | Uses libusb for the USB data path instead of Android's USB accessory stack. Fixes instability and random disconnects on some units and cables. Note it still opens the device through Android, so permissions and enumeration are unchanged. |
+| Show Toast Messages | 3.2.0 | Advanced | always | On | Status popups on connect, disconnect and mode switching. |
 
 ## Wireless Connection
 
@@ -81,9 +86,10 @@ An informational banner at the top of this category warns that wireless Android 
 |---|---|---|---|---|---|
 | Wireless Mode | 2.2.0 | Basic | always | **Native** | Wireless Helper, Native, or Headunit Server. Each opens a different block of settings below. |
 
-Choosing **Native** asks for the Bluetooth permission if it is not already granted, and refuses on
-units whose Bluetooth lives on a separate module Android cannot reach. See *Ignore the Bluetooth
-compatibility check* below if you believe that check is wrong about your unit.
+Choosing **Native** asks for the Bluetooth permission on Android 12 and newer, unless a Bluetooth
+module carries the link. It then shows a compatibility notice and lets you continue, even when the
+check predicts a problem. The app then checks what this unit can tell the phone about its network.
+It asks you to type anything it is sure it cannot read.
 
 ### Wireless Mode: Wireless Helper
 
@@ -142,24 +148,18 @@ own wireless settings on the phone. The option is here for when they do.
 |---|---|---|---|---|---|
 | WiFi Direct band | 3.3.0 | Basic | WiFi Direct transport | Auto | Auto asks for 5 GHz and falls back to 2.4 GHz, and on Android 9 and older asks for a 5 GHz channel first. |
 | 5 GHz channel | 3.3.1 | Basic | band is not 2.4 GHz only | Automatic | As above. Automatic, 36, 40, 44, 48, 149. |
+| Restart WiFi when WiFi Direct gets stuck | 4.0.0 | Advanced | WiFi Direct transport | Off | Switches WiFi off and on by itself if WiFi Direct jams, which can happen after the app closes mid-session. Needs root or local ADB. It never runs during a session. Turning it on asks for root, or tests ADB, at once. |
 | Keep the same WiFi Direct network | 3.3.1 | Advanced | WiFi Direct transport | **On** | Asks for the group with the same name and password every time, so the phone can rejoin a network it already knows instead of treating each session as a first-time setup. |
-| WiFi Direct name and password | 3.5.0 | Advanced | WiFi Direct transport | Chosen by app | Customize the network name and passphrase used for the WiFi Direct group on Android 10+ (API 29+). Changing the password rotates the SSID automatically. |
-| Details of the network your phone is offered | 3.5.0 | Advanced | WiFi Direct transport | — | Displays the active network name, password, and BSSID MAC address offered to the phone, with one-tap clipboard copy and diagnostic hints. |
-| Static BSSID (WiFi Direct) | 3.5.0 | Advanced | WiFi Direct transport | Auto | Sets the Wi-Fi Direct interface MAC address (BSSID) by hand when system permissions mask it. Separated from Hotspot BSSID. |
-| New WiFi Direct network identity | 3.3.1 | Advanced | previous row is on | Chosen at the next connection | Rotates the kept name and password together. Use it if the phone has a stale profile for this unit. Never change one without the other: a same-name, different-password network is the one combination that breaks a phone's saved profile. |
-| Leave this unit's WiFi network while connecting | 3.3.1 | Advanced | Android 14 or older, WiFi Direct transport | Off | Disconnects this head unit from its own WiFi just before the group is created, for radios that cannot hold both at once. Needs the "display over other apps" permission on this Android version, and is greyed out until you grant it. |
+| Details of the network your phone is offered | 3.5.0 | Basic | WiFi Direct transport | — | Shows the name, password and address of the last network this unit offered the phone. You can copy the password from there. It also says when the address could not be read, or when the system used another name and password. |
+| WiFi Direct name and password | 3.5.0 | Basic | Android 10 or newer, WiFi Direct transport, previous keep-network row is on | Chosen by the app | Lets you type the network name and password for the WiFi Direct group. **Pick new ones for me** makes the app choose a new pair. Changing the password also changes the name, because a phone cannot rejoin a network with the same name and a new password. |
+| New WiFi Direct network identity | 3.3.1 | Advanced | Android 9 or older, WiFi Direct transport, Keep the same WiFi Direct network is on | Chosen at the next connection | On these versions the system picks the name and password. This row makes it forget its saved group, so it picks a new pair. Use it if the phone has a stale profile for this unit. |
+| Leave this unit's WiFi network while connecting | 3.3.1 | Advanced | Android 14 or older, WiFi Direct transport | Auto | Auto, Always or Never. Decides whether this unit leaves its own WiFi network while the phone connects, so the group can use a 5 GHz channel. Auto leaves only when the radio has a 5 GHz band and the network is on 2.4 GHz, or when the group is forced to 2.4 GHz beside a 5 GHz network. A 2.4 GHz-only unit stays joined. From Android 10 to 14 it needs the "display over other apps" permission, and the screen says so. |
 
 #### The rest of Native mode
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Bluetooth Adapter | 2.3.1 | Advanced | Native mode | bluetooth_manager | Which Bluetooth controller to use for the handshake. Only matters on dual-Bluetooth head units, which have to be told apart by system service name because their MAC addresses are masked. |
-| Ignore the Bluetooth compatibility check | 3.3.1 | Advanced | only on units that look like they have an external Bluetooth module | Off | This unit looks like it keeps Bluetooth on a separate module Android cannot reach, so wireless Android Auto is switched off automatically. Turn this on only if you think that is wrong. Where the check is right, the connection fails silently and the log looks healthy. |
-| External Bluetooth Transport (ZBT) | 3.4.0 | Advanced | unit has an external Bluetooth module | Off | Carries the Native AA Bluetooth handshake directly over this unit's own Bluetooth module via the vendor daemon instead of android.bluetooth. |
-| Connect through FYT external Bluetooth module | 3.5.0 | Advanced | unit has an external Bluetooth module | Off | Experimental. For FYT units (e.g. DUDUAUTO on DUDUOS) whose phone pairs for calls with a separate Bluetooth module. Carries the wireless handshake over `/dev/auto_serial`. Requires disabling stock Car Link (`pm disable-user com.syu.carlink`). |
-| Re-measure the Bluetooth wake | 3.5.0 | Advanced | Native mode | — | Re-evaluates whether cycling this unit's Bluetooth hands-free link to wake Android Auto is safe or destructive, unblocking auto-wake if it was held back. |
-| Keep the phone's Media audio on over USB | 3.5.0 | Advanced | USB mode | Off | Prevents Android Auto from disabling the phone's Bluetooth Media audio for this head unit during a USB session. |
-| Keep the offline VPN up while connected | 3.3.0 | Advanced | GitHub build only | Off | Brings this app's offline VPN up for a Native wireless session, so Android does not route projection traffic over mobile data. Enabling it raises the system VPN consent dialog. Released automatically once the session is up. |
+| Keep the offline VPN up while connected | 3.3.0 | Advanced | Native mode, Android 5.0+, GitHub build only | Off | Brings this app's offline VPN up for a Native wireless session, so Android does not route projection traffic over mobile data. Enabling it raises the system VPN consent dialog. Released automatically once the session is up. |
 
 ### Wireless Mode: Headunit Server
 
@@ -172,50 +172,43 @@ own wireless settings on the phone. The option is here for when they do.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Static BSSID (MAC Address) | 3.1.1 | Advanced | Native mode, or Helper with the WiFi Direct strategy | Auto | The unit's own WiFi Direct MAC, typed by hand. Only needed where nothing on this device reports one; the log names every source that was asked. A masked address makes the phone reject the credentials. |
-| Bluetooth address | 1.0.0 | Advanced | WiFi category shown | Not Set | This head unit's own Bluetooth address, which the phone uses to recognise it. Made editable again in 3.3.1 for units where Android returns a masked address. |
-| Driver Selection | 3.4.0 | Basic | Native mode | Auto | How to pick a driver when several paired phones are in the vehicle: **Auto** connects to the preferred or last-connected phone after a countdown, **Always Ask** shows a picker dialog, **Disabled** connects to whichever phone responds first. |
-| Auto-Connect Countdown | 3.4.0 | Advanced | Driver Selection is Auto | 5 s | Countdown before auto-connecting (3 to 15 seconds). |
-| Preferred Phone | 3.4.0 | Advanced | Driver Selection is not Disabled | None | Pick the default primary phone from paired devices. |
+| Static BSSID (MAC Address) | 3.1.1 | Advanced | Native mode, or Helper with the WiFi Direct strategy | Auto | The unit's own WiFi address for the network the phone joins, typed by hand. With WiFi Direct it sets the group's address. With the hotspot it sets the hotspot's address. Only needed where nothing on this device reports one; the log names every source that was asked. An address the app reads always comes before a typed one. A masked address makes the phone reject the credentials. |
+| Pause automatic Wi-Fi searches (Shizuku) | 4.0.0 | Advanced | Android 8.0+ | Off | Opens the screen that pauses Android's automatic Wi-Fi searches during a Native wireless connection. See its own section below. |
 
-## Automation
+### Bluetooth
 
-| Setting | Since | Tab | Shown when | Default | What it does |
-|---|---|---|---|---|---|
-| Auto-start settings | 2.1.0 | Basic | always | — | Opens the auto-start screen. See its own section below. |
-| Auto-Connect Settings | 1.15.0 | Basic | always | — | Opens the auto-connect screen. See its own section below. |
-| Close app on disconnect | 2.1.0 | Advanced | always | Off | Closes the app and its foreground service when Android Auto disconnects, so nothing drains the battery afterwards. Warns you if it conflicts with an auto-start or auto-connect option you have enabled. |
-| Stay in Android Auto during calls | 3.3.0 | Advanced | Self Mode selected | On | Self Mode only. Brings the projection back over the phone's own call screen when a call starts. |
-| OEM App Management | 3.4.0 | Advanced | always | — | Opens the OEM app manager to detect, disable, restore, or automatically close/kill conflicting vendor projection apps (Zlink, AutoKit, SpeedPlay, Carlink) on start via Root or an internal ADB server. |
-
-## Navigation
+Native mode only. This group sits at the end of Wireless Connection. If a Bluetooth module carries
+the link, the app shows a note instead of the phone-choice rows: the module manages phone pairing,
+connection priority and driver selection.
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Gps for navigation | 1.0.0 | Basic | not Self-Mode-only | On | Sends this device's GPS fixes to the phone, which improves accuracy in a metal-roofed car and saves phone battery. |
-| Navigation notifications | 2.0.1 | Advanced | always | Off | Posts turn-by-turn directions and the current street as Android notifications. Intended for debugging. |
-| Disable Video-Lock (Fake Speed) | 2.2.0 | Advanced | always | On | Reports a constant low speed to the phone so video apps do not lock themselves while driving. Use with caution. |
+| Driver Selection | 3.4.0 | Advanced | Native mode, no Bluetooth module in use | Auto | How to pick a driver when several paired phones are in the vehicle. **Disabled:** the app never asks, and the WiFi button connects to the most likely phone. **Auto:** the app asks only when it cannot tell which phone is the driver. **Always Ask:** the app asks each time it opens with more than one phone paired. |
+| Auto-Connect Countdown | 3.4.0 | Advanced | Driver Selection is not Disabled | 10 s | Countdown before the app connects to the most likely phone, 3 to 30 seconds. Tap a phone before the end to choose it yourself. |
+| Preferred Phone | 3.4.0 | Advanced | Driver Selection is not Disabled | None | The phone the app picks first when more than one paired phone could be the driver. Only phones show in the list. |
+| Device to wake for wireless Android Auto | 3.3.1 | Basic | no Bluetooth module in use | Not set | Which phone this unit briefly connects to over Bluetooth to wake Android Auto up. **Separate from Auto-start on Bluetooth since 3.3.1**: before that, a completed handshake added the phone to the auto-start list whether or not you wanted it there. |
+| Wake every paired device | 3.3.1 | Basic | no device chosen above | On | With nothing chosen, connect briefly to every paired device in turn instead. |
+| Bluetooth Adapter | 2.3.1 | Advanced | no Bluetooth module in use | bluetooth_manager | Which Bluetooth controller to use for the handshake. Only matters on dual-Bluetooth head units, which have to be told apart by system service name because their MAC addresses are masked. |
+| Re-measure the Bluetooth wake | 3.5.0 | Advanced | no Bluetooth module in use | — | To start wireless, the app can break this unit's hands-free link to the phone. The app tests once whether the link comes back. If it does not, the app stops doing this, and the row reads **Held back on this unit**. Tap to clear the result, so the app tests again at the next connection. Hands-free can drop for a moment during the test. The row also reads **Not measured yet** or **Safe on this unit**. |
+| Last phone connected through the module | 3.5.0 | Advanced | a Bluetooth module carries the link, and a phone is known | — | Read-only. Shows the last phone that connected through the module. |
+| Bluetooth your phone pairs with | 4.0.0 | Basic | Native mode, more than one choice | Detect automatically | Wireless Android Auto first reaches this unit over Bluetooth, then moves to WiFi. Choose the Bluetooth your phone is paired with: Detect automatically, This unit's own Bluetooth, Car Bluetooth module (ZLink), Car Bluetooth module (ZJ), Car Bluetooth module (FYT BLINK), or ESP32 relay board. The row lists only the choices this unit can use, and it is hidden when there is only one. Only one route runs, so a choice turns the others off. This one row replaces the separate on/off rows for each module. |
+| Bluetooth relay (ESP32) | 4.0.0 | Basic | ESP32 relay board is chosen | — | Opens the relay screen. See its own section below. |
+| Test the head unit's Bluetooth module | 3.4.0 | Advanced | the ZLink module is offered or chosen | Tap to run | Tests whether this unit's own Bluetooth module can carry the wireless Android Auto handshake. The test runs for about two minutes and shows each stage on the row. The test can change the module's Bluetooth state. Export the log after the test. |
 
-Open Headunit also registers itself as a system navigation provider, which lets vehicle systems
-that look for one (BMW iDrive and similar) pick up directions for an instrument cluster or HUD.
-That is not a setting; it is always on.
-
-## Graphic
+## Graphics
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
 | Resolution | 1.0.0 | Basic | always | Auto | What this unit asks the phone to send. Choosing higher than your panel, or 1440p and above, raises a confirmation offering the recommended value instead. |
-| Pixel density (DPI) | 1.3.0 | Basic | always | Auto | Opens the DPI screen. See its own section below. |
-| Pixel aspect ratio | 3.2.0 | Advanced | always | 10000 | Correction for non-square pixels, times 10000, so 10000 means square. Fixes stretching on ultrawide and panoramic automotive panels. |
-| Custom Insets (Margins) | 1.13.0 | Advanced | always | 0, 0, 0, 0 | Left, top, right and bottom margins in pixels, with a live preview. Essential on units whose system bars sit over the app's own buttons. The plus and minus buttons step by 10 and stop at 0; a typed value is taken as it is, with no upper limit. Applied immediately. |
-| Screen mode | 1.3.0 | Basic | always | Immersive (Overlay Notch) | Which system bars are visible. Applied immediately. |
-| View mode | 1.2.0 | Basic | always | **TextureView** | Which rendering backend draws the projection. |
 | Screen orientation | 1.10.2 | Basic | always | System Default | Forces an orientation. Applied immediately. |
-| Video fit | 3.4.0 | Basic | always | Stretch to fill | How the negotiated video is fitted into the display: **Stretch to fill** (fills screen, may distort), **Fit with bars** (preserves aspect ratio, adds letterbox/pillarbox bars), or **Fill by cropping** (fills screen without distortion, crops outer overflow). Replaces the old binary "Stretch to fill screen" toggle. |
-| Ultrawide display optimization | 3.4.0 | Advanced | always | On | Native dynamic scaling for ultra-wide panoramic automotive screens (e.g. 1920x720, 1440x720, 1780x720). Open Headunit communicates the display's exact pixel aspect ratio (`pixelAspectRatioE4`) to Android Auto, eliminating vertical 1.5x stretching, truncated sidebars, and misaligned touch input. |
-| HUD Mode (Horizontal Flip) | 3.2.0 | Advanced | always | Off | Mirrors the picture horizontally for windshield reflection. Requires TextureView or GLES20; it does not work with SurfaceView. |
-| Experimental touch alignment fix | 3.2.0 | Advanced | always | Off | Maps touches against the measured projection overlay rather than its declared size. Try it if small Android Auto controls feel shifted on a letterboxed or ultrawide screen. |
+| Screen mode | 1.3.0 | Basic | always | Immersive (Overlay Notch) | Which system bars are visible. Applied immediately. |
+| Video fit | 3.4.0 | Advanced | always | Stretch to fill | How the negotiated video is fitted into the display: **Stretch to fill** (fills screen, may distort), **Fit with bars** (preserves aspect ratio, adds letterbox/pillarbox bars), or **Fill by cropping** (fills screen without distortion, crops outer overflow). Replaces the old binary "Stretch to fill screen" toggle. |
+| Pixel density (DPI) | 1.3.0 | Basic | always | Auto | Opens the DPI screen. See its own section below. |
+| Custom Insets (Margins) | 1.13.0 | Advanced | always | 0, 0, 0, 0 | Left, top, right and bottom margins in pixels, with a live preview. Essential on units whose system bars sit over the app's own buttons. The plus and minus buttons step by 10 and stop at 0; a typed value is taken as it is, with no upper limit. Applied immediately. |
+| Pixel aspect ratio | 3.2.0 | Advanced | always | 10000 | Correction for non-square pixels, times 10000, so 10000 means square. Fixes stretching on ultrawide and panoramic automotive panels. |
+| View mode | 1.2.0 | Basic | always | **TextureView** | Which rendering backend draws the projection. |
 | Forced Scale (Legacy Fix) | 2.2.0 | Advanced | View mode is SurfaceView | Off | Corrects scaling on some older devices. Only use it if the image looks distorted or shifted. Needs a reconnect. |
+| HUD Mode (Horizontal Flip) | 3.2.0 | Advanced | always | Off | Mirrors the picture horizontally for windshield reflection. Requires TextureView or GLES20; it does not work with SurfaceView. |
 
 **Resolution:** Auto, 480p (800x480), 720p, 1080p, 1440p (2K), 2160p (4K). The list marks the
 resolution recommended for your panel, and flags anything 2560 pixels wide or more as high
@@ -232,52 +225,34 @@ the Android Auto monochrome option.
 **Screen orientation:** System Default, Auto (Sensor), Landscape (0 degrees), Landscape Reverse
 (180 degrees), Portrait (90 degrees), Portrait Reverse (270 degrees).
 
-## Theming
-
-| Setting | Since | Tab | Shown when | Default | What it does |
-|---|---|---|---|---|---|
-| Loading screen | 3.0.0 | Basic | always | Default | Opens the loading screen editor. See its own section below. |
-| Customization | 3.3.0 | Basic | always | — | Opens the home screen appearance editor. See its own section below. |
-| Dark Mode Settings | 1.0.0 | Basic | always | — | Opens the dark mode screen. See its own section below. |
-
 ## Video
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Force Software Decoding | 1.5.0 | Advanced | always | Off | Decodes video on the CPU. May fix a black screen or a crashing hardware decoder, at a cost in performance. |
-| Software Decoder Source | 3.1.1 | Advanced | previous row is on | Bundled FFmpeg | Which software decoder to use: the FFmpeg build shipped with the app, or the device's own MediaCodec software decoder. |
 | Video Codec | 1.5.0 | Basic | always | Auto | Auto, H.264 or H.265. The app announces exactly one codec to the phone, so this is a real choice and not a preference order. |
 | FPS Limit | 1.5.0 | Basic | always | **60** | 30 or 60. 30 is steadier on a weak link. |
-| Lower video on a 2.4 GHz-only radio | 3.3.1 | Advanced | always | **On** | When this unit's WiFi has no 5 GHz band, asks the phone for at most 720p and 30 fps regardless of the settings above, because a 2.4 GHz link cannot carry more without stuttering. Applied immediately. |
-| Request decoder low-latency mode | 3.3.0 | Advanced | always | Off | Sets the vendor low-latency key when configuring the video decoder, for more responsive touch on capable hardware. Falls back automatically if the decoder rejects it. Applied immediately. |
-
-## Input Settings
-
-| Setting | Since | Tab | Shown when | Default | What it does |
-|---|---|---|---|---|---|
-| Keymap | 1.0.0 | Basic | always | — | Opens the key mapping screen. See its own section below. |
-| Enable Rotary Controller | 2.1.0 | Advanced | always | Off | Announces support for physical rotary knobs and wheels, iDrive style. Turn it off if your touch screen stops working correctly. |
-| Send Media Buttons To Android Auto | 3.2.4 | Advanced | always | Always | Whether steering wheel and hardware media buttons (play, pause, next, previous) reach Android Auto or stay with the head unit's own player. Always, Automatic, or Never. |
-
-Only the media buttons are affected by that last row. Rotary controllers, the D-pad, Back and Enter
-always reach Android Auto.
+| Lower video on a 2.4 GHz link | 3.3.1 | Advanced | always | **On** | On a 2.4 GHz link, asks the phone for at most 720p, 30 fps and AAC audio instead of your video settings, because that link cannot carry more without a blank picture. Turn it off to get exactly what you set. |
+| Force Software Decoding | 1.5.0 | Advanced | always | Off | Decodes video on the CPU. May fix a black screen or a crashing hardware decoder, at a cost in performance. |
+| Software Decoder Source | 3.1.1 | Advanced | previous row is on | Bundled FFmpeg | Which software decoder to use: the FFmpeg build shipped with the app, or the device's own MediaCodec software decoder. |
+| Request decoder low-latency mode | 3.3.0 | Advanced | always | Off | Sets the vendor low-latency key when configuring the video decoder, for more responsive touch on capable hardware. Falls back automatically if the decoder rejects it. |
 
 ## Audio
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Audio Sink | 1.8.0 | Basic | always | On | Whether this unit plays Android Auto's audio at all. Off leaves the sound on the phone. |
+| Audio Sink | 1.8.0 | Basic | always | On | Whether this unit plays Android Auto's audio at all. Off leaves the sound on the phone. Calls never use this audio. |
 | Static Audio Focus | 2.3.1 | Advanced | Audio Sink on | Off | Makes the phone believe audio focus is always held, so a generic head unit does not lose its audio routing. Also ducks media in software while a navigation or assistant prompt plays, and restores it 1.5 seconds after the prompt ends. |
 | Pause Other Audio During Playback | 3.2.4 | Advanced | Audio Sink on | Automatic | Whether Android Auto playback takes system audio focus, which silences other sources such as a built-in FM radio. Automatic, Always, or Never. |
 | Audio Streams | 3.3.0 | Basic | always | — | Opens the per-channel routing screen. See its own section below. |
+| AAudio output | 3.5.0 | Basic | Android 8.0+ | Off | Plays Android Auto media through AAudio, a low-latency output. Turn it on if the sound comes later than the picture. If AAudio cannot start, the app uses its normal audio output. |
 | Use AAC Audio | 1.8.0 | Advanced | always | Off | Requests compressed audio instead of PCM to save wireless bandwidth. Experimental. |
-| AAudio output (experimental) | 3.5.0 | Advanced | Android 8.0+ | Off | Low-latency media audio output backend using the Android NDK AAudio API instead of Java AudioTrack. Automatically falls back to AudioTrack if unavailable on the device. |
 | Hardware DSP Equalizer Trigger | 3.2.0 | Advanced | always | Off | Attaches a dummy equalizer effect to the audio session to force hardware DSP routing on head units that need it. Leave it off if you use ViPER4Android or similar. Needs a reconnect. |
 | AA now playing on media session | 2.2.1 | Advanced | always | Off | Mirrors the phone's track title, artist, duration and album art into this device's system media session and notification, so a dashboard or lock screen can show it. |
 | Auto-resume playback on reconnect | 3.3.1 | Advanced | always | Off | If music was playing when a connection dropped, resumes it automatically when the phone comes back within 60 seconds. |
 | Microphone Settings | 1.0.0 | Basic | always | — | Opens the microphone screen. See its own section below. |
 | Audio Volume Offset | 1.14.0 | Basic | always | 100% each | Independent gain for the three Android Auto audio channels, 0 to 200 percent. |
-| Audio Latency Multiplier | 2.2.0 | Advanced | always | **8x** | Size of the internal audio buffer, as one of 1x, 2x, 4x, 8x. Lower means less lag and better voice commands; higher means less stuttering on an unstable link. |
+| Music time correction | 4.0.0 | Basic | always | OHU | When music arrives a little too fast or too slow, the app plays it slightly faster or slower to keep its sound queue level. This row picks the method: OHU, WSOLA, Phase Vocoder, Phase Vocoder Short or Phase Gradient. The methods other than OHU add some delay and apply only to PCM music. Navigation, voice, system sounds and AAC always use OHU. Reconnect to apply. |
+| Audio Latency Multiplier | 2.2.0 | Advanced | always | **16x** | Size of the internal audio buffer, as one of 1x, 2x, 4x, 8x, 16x. 16x holds about 400 ms of sound, and 1x holds 25 ms. Lower means less lag and better voice commands; higher means less stuttering on an unstable link. |
 | Audio Queue Capacity (Backpressure) | 2.2.0 | Advanced | always | **50 chunks** | How many audio chunks may wait to be played before the app starts dropping them. Bounding this stops audio drifting further and further behind on a slow link. Choices are 10, 20, 50, or Unbounded. |
 
 **Pause Other Audio During Playback.** *Automatic* takes focus, then gives up permanently for this
@@ -287,64 +262,97 @@ memory. *Always* and *Never* do exactly what they say.
 
 **The three audio channels** are Media, Guidance/Navigation, and System Sounds/Notification.
 
-## UI
+## Automation
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Hide the Clock | 3.3.0 | Advanced | always | Off | Hides the clock in the projected Android Auto status bar. |
-| Hide the Phone's Signal | 3.3.0 | Advanced | always | Off | Hides the signal strength indicator. May not work on newer versions of Android Auto. |
-| Hide the Phone's Battery Level | 3.3.0 | Advanced | always | Off | Hides the battery indicator. Same caveat. |
+| Auto-start settings | 2.1.0 | Basic | always | — | Opens the auto-start screen. See its own section below. |
+| Auto-Connect Settings | 1.15.0 | Basic | always | — | Opens the auto-connect screen. See its own section below. |
+| Close app on disconnect | 2.1.0 | Advanced | Use as Car Launcher is off, and the app is not the default Home app | Off | Closes the app when Android Auto disconnects, so the unit goes back to its own screens. If Reopen on reconnection, Start on boot or Start on screen on is on, the app warns you first, because those want the app open. |
+| Stay in Android Auto during calls | 3.3.0 | Advanced | Self Mode selected | On | Self Mode only. Brings the projection back over the phone's own call screen when a call starts. |
+| Android Auto Exit Action | 3.4.0 | Advanced | Use as Car Launcher is off, and the app is not the default Home app | Disconnect Session | What happens when you tap Exit in Android Auto: **Return to OEM Launcher (Minimize)** (shows this unit's own home screen), **Return to App Home** (shows the Open Headunit home screen), or **Disconnect Session** (ends the session). |
+| Allow external configuration | 3.4.0 | Advanced | always | Off | When enabled, allows external automation applications (Tasker, MacroDroid, ADB) to change settings remotely via broadcast intents (`AutomationReceiver`). |
 
-## Backup
-
-| Setting | Since | Tab | Shown when | Default | What it does |
-|---|---|---|---|---|---|
-| Export settings | 3.0.0 | Advanced | always | — | Saves a JSON backup. Redacts sensitive credentials (Wi-Fi passwords, BSSID overrides). Offers a file picker, Downloads folder, app backup folder, or share sheet. |
-| Import settings | 3.0.0 | Advanced | always | — | Restores from a backup, from a picker, Downloads, or the app backup folder. Restoring anything that affects video or audio restarts the session. |
-
-## Reset
+## Input Settings
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Reset to Defaults | 1.0.0 | Advanced | always | — | Clears all configuration, cached data and auto-connect state, then restarts the app on factory defaults. Asks first. |
+| Keymap | 1.0.0 | Basic | always | — | Opens the key mapping screen. See its own section below. |
+| Gestures | 4.0.0 | Advanced | always | — | Opens the two-finger gestures screen. See its own section below. |
+| Enable Rotary Controller | 2.1.0 | Advanced | always | Off | Announces support for physical rotary knobs and wheels, iDrive style. Turn it off if your touch screen stops working correctly. |
+| Send Media Buttons To Android Auto | 3.2.4 | Advanced | always | Always | Whether steering wheel and hardware media buttons (play, pause, next, previous) reach Android Auto or stay with the head unit's own player. Always, Automatic, or Never. |
+
+Only the media buttons are affected by that last row. Rotary controllers, the D-pad, Back and Enter
+always reach Android Auto.
+
+## Navigation
+
+| Setting | Since | Tab | Shown when | Default | What it does |
+|---|---|---|---|---|---|
+| Use this unit's GPS in Android Auto | 1.0.0 | Basic | not Self-Mode-only | On | Android Auto takes the car's position from this unit, not from the phone. Turn it on when this unit has a GPS antenna with a better view of the sky than the phone. The app sends only a real GPS fix. If this unit loses its fix for a while, the phone uses its own location again. Applies at the next connection. |
+| Navigation notifications | 2.0.1 | Advanced | always | Off | Posts turn-by-turn directions and the current street as Android notifications. Intended for debugging. |
+
+Open Headunit also registers itself as a system navigation provider, which lets vehicle systems
+that look for one (BMW iDrive and similar) pick up directions for an instrument cluster or HUD.
+That is not a setting; it is always on.
+
+## Theming
+
+| Setting | Since | Tab | Shown when | Default | What it does |
+|---|---|---|---|---|---|
+| Loading screen | 3.0.0 | Basic | always | Default | Opens the loading screen editor. See its own section below. |
+| Customization | 3.3.0 | Basic | always | — | Opens the home screen appearance editor. See its own section below. |
+| Dark Mode Settings | 1.0.0 | Basic | always | — | Opens the dark mode screen. See its own section below. |
+| Hide the Clock | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show its own clock. Use it when this unit already shows a clock. Applies at the next connection. |
+| Hide the Phone's Signal | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's signal strength. Some newer Android Auto versions ignore this request. |
+| Hide the Phone's Battery Level | 3.3.0 | Advanced | always | Off | Asks Android Auto not to show the phone's battery level. Same caveat. |
 
 ## More Features
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
 | Use as Car Launcher | 3.5.0 | Basic | always | Off | Registers Open Headunit as a system Home screen app (CarLauncherAlias), opening when the car or head unit Home button is pressed. |
-| Default Home App | 3.5.0 | Basic | Use as Car Launcher is on | Not set | Shows current default launcher status (Active / Not set) and opens the system role chooser to set Open Headunit as default. |
-| Show Floating Launcher Button | 3.4.0 | Advanced | always | Off | Displays a persistent floating button overlay over Android Auto projection to jump directly back to the car's OEM or custom home launcher. Requires the "Display over other apps" permission. |
-| Connection Status Indicator | 3.5.0 | Advanced | floating button is on | Off | Fades the floating button to Disconnected Opacity when no phone is connected, and returns to normal Opacity while connected. At 0% disconnected opacity, the button is hidden and lets taps through. |
-| Button Size | 3.4.0 | Advanced | floating button is on | 50 dp | Adjusts button size (32 dp to 120 dp). |
-| Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency while connected (10% to 100%). |
-| Disconnected Opacity | 3.5.0 | Advanced | connection status indicator is on | 30% | Transparency of the floating button when no phone is connected (0% to 100%). |
-| Position X / Y | 3.4.0 | Advanced | floating button is on | 0 / 100 | Resting coordinates of the floating button on the screen. |
-| Android Auto Exit Action | 3.4.0 | Advanced | always | OEM Launcher | What happens when the exit button in Android Auto or the floating button is pressed: **OEM Launcher** (switches to vehicle launcher), **App Home** (returns to Open Headunit home), or **Disconnect** (ends session). |
+| Default Home App | 3.5.0 | Advanced | Use as Car Launcher is on | Not set | Shows whether this app is the default Home app (**Active** or **Not set**). Tap it to ask the system to make this app the default. The Home button opens this app only while it is the default. |
+| Floating Launcher Button | 3.4.0 | Advanced | always | Off | Displays a floating button over the OEM launcher and other apps to return quickly to Open Headunit. Requires the "Display over other apps" permission. |
+| Connection Status Indicator | 3.5.0 | Advanced | floating button is on | Off | Uses Disconnected Opacity when no phone is connected, and Floating Button Opacity while a phone is connected. At 0% disconnected opacity, the button is hidden and lets taps through. |
+| Floating Button Size | 3.4.0 | Advanced | floating button is on | 60 dp | Adjusts button size (32 dp to 120 dp). |
+| Floating Button Opacity | 3.4.0 | Advanced | floating button is on | 80% | Adjusts transparency while connected (10% to 100%). |
+| Disconnected Opacity | 3.5.0 | Advanced | connection status indicator is on | 10% | Transparency of the floating button when no phone is connected (0% to 100%). |
+| Horizontal Position (X) | 3.4.0 | Advanced | floating button is on | 0% | Resting position of the button, from the left edge (0%) to the right edge (100%). The button always stays on the screen. |
+| Vertical Position (Y) | 3.4.0 | Advanced | floating button is on | 54% | Resting position of the button, from the top edge (0%) to the bottom edge (100%). |
+| OEM App Conflict Management (ADB) | 3.4.0 | Advanced | always | — | Finds factory apps on this unit that take over USB or Bluetooth connections before this app can. You can disable and stop each one, or restore it later. Needs root, or ADB over the network on port 5555 of this unit. An option disables these apps each time this app starts. |
+| Device-Specific Settings | 4.0.0 | Advanced | always | — | Opens fixes for supported head unit models. See its own section below. This row shows on Advanced only, also while you search. |
+
+## Backup and reset
+
+| Setting | Since | Tab | Shown when | Default | What it does |
+|---|---|---|---|---|---|
+| Export settings | 3.0.0 | Advanced | always | — | Saves a JSON backup. Redacts sensitive credentials (Wi-Fi passwords, BSSID overrides). Offers a file picker, Downloads folder, app backup folder, or share sheet. |
+| Import settings | 3.0.0 | Advanced | always | — | Restores from a backup, from a picker, Downloads, or the app backup folder. Restoring anything that affects video or audio restarts the session. |
+| Reset to Defaults | 1.0.0 | Advanced | always | — | Clears all configuration, cached data and auto-connect state, then restarts the app on factory defaults. Asks first. |
 
 ## Debug
 
 | Setting | Since | Tab | Shown when | Default | What it does |
 |---|---|---|---|---|---|
-| Performance overlay | 3.5.0 | Advanced | always | — | Opens the performance overlay sub-screen to choose corner position and toggle individual metric lines (FPS, CPU, Temperature, Frame age). Replaces the old inline toggle. |
+| Performance overlay | 3.5.0 | Advanced | always | — | Opens the performance overlay sub-screen to choose corner position and toggle individual metric lines (FPS, CPU, Temperature, Frame age, Battery, Free memory, WiFi signal). Replaces the old inline toggle. |
+| Log Level | 2.0.0 | Advanced | always | Info | Verbose, Debug, Info, Warning, Error, Silent. **Silent also switches background capture off.** Bug reports usually need Verbose: Info omits the connection lines that carry the signal. Applied immediately. |
+| Log Source | 3.0.0 | Advanced | always | Logcat | **Logcat:** the Android system buffer, which needs ADB permissions on newer Android versions. **Direct to file:** the app writes its own events straight to a file, which needs no permission. |
+| Log Storage Location | 3.2.3 | Advanced | always | Default (App Storage) | Default keeps logs in the app's private folder; Downloads Folder puts them somewhere a file manager on a legacy head unit can actually reach. Asks for storage permission. |
+| Start Capturing Logs | 2.2.2 | Advanced | always | Off | Begins recording. The row turns into Stop Capturing Logs while it runs. |
+| Export Logs | 2.2.2 | Advanced | always | — | Saves the captured log somewhere you can attach it to a bug report. |
 | Force memory profile | 3.2.6 | Advanced | always | Measure | Overrides the app's own measurement of how much memory this device has, which sets the video buffer budget. Measure, Constrained, Normal, Ample. Applied immediately. |
 | Simulate a slow decoder | 3.3.0 | Advanced | always | Off | Holds each frame for a fixed delay before feeding it to the decoder, to reproduce a slow-decoder fault. Off, 10 ms, 25 ms, 40 ms, 100 ms. Applied immediately. |
 | Video fault injection | 3.2.6 | Advanced | always | Off | Deliberately damages the video stream to test the decoder's recovery. Off, drop first fragment, drop middle fragment, drop last fragment, hide start code, drop middle fragment in reader. Applied immediately. |
 | Fault rate (one in N) | 3.2.6 | Advanced | fault injection is on | 1 in 300 | How often to inject. 1 in 10, 30, 100, 300, 1000, 3000. |
 | Fault budget | 3.2.6 | Advanced | fault injection is on | Whole session | Stops injecting after a set number of faults, or keeps going all session. 5, 10, 30, 100 faults. |
-| Log Level | 2.0.0 | Advanced | always | Info | Verbose, Debug, Info, Warning, Error, Silent. **Silent also switches background capture off.** Bug reports usually need Verbose: Info omits the connection lines that carry the signal. Applied immediately. |
-| Log Source | 3.0.0 | Advanced | always | Logcat | **Logcat:** the Android system buffer, which needs ADB permissions on newer Android versions. **Direct to file:** the app writes its own events straight to a file, which needs no permission. |
-| Log Storage Location | 3.2.3 | Advanced | always | Default (App Storage) | Default keeps logs in the app's private folder; Downloads Folder puts them somewhere a file manager on a legacy head unit can actually reach. Asks for storage permission. |
-| Start Capturing Logs | 2.2.2 | Advanced | always | Off | Begins recording. The row turns into Stop Capturing Logs while it runs. |
-| Copy Logs to Clipboard | 3.4.0 | Advanced | logs captured | — | Copies captured logs to the clipboard with Android 4 Binder size safeguards for quick bug reporting. |
-| Export Logs | 2.2.2 | Advanced | always | — | Saves the captured log somewhere you can attach it to a bug report. |
-| Allow external configuration | 3.4.0 | Advanced | always | Off | When enabled, allows external automation applications (Tasker, MacroDroid, ADB) to change settings remotely via broadcast intents (`AutomationReceiver`). |
 
 ## Info
 
 | Setting | Since | Tab | Shown when | What it does |
 |---|---|---|---|---|
 | Version | 1.0.0 | Basic | always | The installed version. |
+| Check for updates | 3.5.0 | Advanced | always | Checks on demand whether a newer version of Open Headunit is available on GitHub and allows downloading and installing the release APK. |
 | Report a problem | 3.2.0 | Basic | always | Help text, the reporting rules, and a QR code that opens the issue list on another device. A free GitHub account is needed to file one. |
 | About &amp; Support | 1.0.0 | Basic | always | Project information. |
 
@@ -410,6 +418,16 @@ app goes dark exactly when the headlights come on.
 **Android Auto night mode options:** Auto (Sunrise/Sunset), Clear, Dark, Manual Time, Light Sensor,
 Screen Brightness, Car Headlight Signal (ILL+), Location (by area).
 
+## ILL+ Calibration
+
+Only shown when either selector above is set to *Car Headlight Signal (ILL+)*. Some units report
+the headlight signal the other way round. This group fixes that.
+
+| Setting | Since | Shown when | Default | What it does |
+|---|---|---|---|---|
+| Current car_mode | 4.0.0 | an ILL+ selector is set | — | A note that shows the live `car_mode` value and the mapping in force: **0 = Day, non-zero = Night**, or the inverted one. When the unit gives no reading, the note says so and the button below is hidden. |
+| Recalibrate | 4.0.0 | the unit gives a `car_mode` reading | Not inverted | Asks **Are the headlights on now?** Answer **On** or **Off**, and the app sets the mapping to match the live reading. The change applies at once. |
+
 ## Location
 
 Only shown when either selector above is set to *Location (by area)*.
@@ -442,21 +460,24 @@ removed in their own system settings (DuraSpeed, Quick Boot and similar) before 
 
 | Setting | Since | Shown when | Default | What it does |
 |---|---|---|---|---|
-| Start on boot | 2.1.0 | always | Off | Opens the app when the device starts. Needs the "display over other apps" permission on Android 10 and newer. |
+| Start on boot | 2.1.0 | Use as Car Launcher is off, and the app is not the default Home app | Off | Opens the app when the device starts. Needs the "display over other apps" permission on Android 10 and newer. As the car launcher, the app starts on boot by itself, and a note replaces this row. |
 | Start on screen on | 2.1.1 | always | Off | Opens the app every time the screen turns on. |
-| Listen for USB Devices | 2.2.2 | USB mode | On | Whether the Android system permission prompt appears when a USB device is plugged in. Separate from auto-start, so a non-phone peripheral does not raise a prompt. |
-| Auto-start on USB | 1.15.0 | USB mode | Off | Opens the app and tries to connect when a USB device is plugged in. |
-| Reopen on reconnection | 2.1.0 | Auto-start on USB is on | On | After you press Exit, the app keeps watching USB in the background and reopens when a device comes back. |
-| Auto-start on Bluetooth | 1.14.0 | WiFi or Self Mode | Not set | Opens the app when one of the chosen paired devices connects over Bluetooth. |
-| Device to wake for wireless Android Auto | 3.3.1 | Native wireless mode | Not set | Which phone this unit briefly connects to over Bluetooth to wake Android Auto up. **Separate from the row above since 3.3.1**: before that, a completed handshake added the phone to the auto-start list whether or not you wanted it there. |
-| Wake every paired device | 3.3.1 | Native mode, and no device chosen above | On | With nothing chosen, connect briefly to every paired device in turn instead. |
+| Connect when plugged in | 4.0.0 | USB mode | On | Starts Android Auto when a detected phone or dongle is plugged in. Off: plugging in opens the app, and the USB button connects. Auto-connect settings still apply when the app opens. Greyed out while Detect plugged-in phones/AA dongles is off. |
+| Open the app when plugged in | 1.15.0 | USB mode, and both Detect plugged-in phones/AA dongles and Connect when plugged in are on | Off | Opens the app when a phone or dongle is plugged in. It also starts the app after a boot or a wake to look for a plugged-in phone, and keeps it watching after Exit. Called Auto-start on USB before 4.0.0. |
+| Reopen on reconnection | 2.1.0 | Open the app when plugged in is on, and the app is not the car launcher or default Home app | On | After you press Exit, the app keeps watching USB in the background and reopens when a device comes back. |
+| Auto-start on Bluetooth | 1.14.0 | WiFi or Self Mode | Not set | Opens the app when one of the chosen Bluetooth devices connects to this unit. Nothing happens while Android Auto is already connected. Without the "display over other apps" permission, the app shows a notification instead of the screen. |
+| Background Start Permission | 4.0.0 | an auto-start trigger is set, and the overlay permission is missing | — | A notice row. It keeps your choices and says what is missing. Tap it to grant the "display over other apps" permission. |
 | Auto-disconnect on Bluetooth | 3.3.1 | WiFi or Self Mode | Not set | Ends the session, the way the Exit button does, when a chosen device's Bluetooth goes away. |
-| Wait before disconnecting | 3.3.1 | a disconnect device is chosen | 5 s | Grace period before an absence counts, so walking briefly out of range does not end the session. Can be set to Immediately. |
+| Wait before disconnecting | 3.3.1 | a disconnect device is chosen | 5 s | Grace period before an absence counts, so walking briefly out of range does not end the session. 0 ends the session at once, shown as Immediately. The limit is 3600 seconds. |
+| Disconnect when the charger is removed | 4.0.0 | always | Off | Ends the session, the way the Exit button does, when external power is lost, for example when the car switches off. Power coming back re-arms the connection. |
+| Wait (seconds) | 4.0.0 | previous row is on | 60 s | The session ends only if power is still gone after this time. 5 to 3600 seconds. |
+| Turn the screen off too | 4.0.0 | Disconnect when the charger is removed is on | Off | Darkens the screen while power stays away, after the session ends or when nothing is connected. The screen lights again when power returns. |
+| Allow Open Headunit to turn the screen off | 4.0.0 | Turn the screen off too is on | Not allowed | Grants the app a device-admin permission that only turns the screen off. It cannot unlock the device or read anything. Tap to grant or remove it. Android blocks an uninstall while it is allowed, so remove it first. |
 | Auto-start on WiFi | 2.3.0 | Android 12L or older, WiFi mode | Off | Opens the app when a named WiFi network is joined. Legacy: Android's background restrictions from version 8 onward make this unreliable, and the app says so. |
-| WiFi SSID | 2.3.0 | previous row is on | Not set | Which network triggers it. |
+| WiFi SSID | 2.3.0 | previous row is on | Not set | Which network triggers it. Capital letters do not matter. |
 
-If you revoke the "display over other apps" permission, the app switches the affected rows off by
-itself the next time you open this screen, and tells you.
+If the "display over other apps" permission is missing, the app does not switch the rows off. It
+keeps your choices and shows the Background Start Permission row.
 
 ---
 
@@ -517,7 +538,7 @@ the session.
 
 # Pixel density (DPI)
 
-Reached from *Settings, Graphic*. Has a Save (Reconnect needed) button.
+Reached from *Settings, Graphics*. Has a Save (Reconnect needed) button.
 
 A higher DPI makes Android Auto's icons and text larger, so less fits on screen. Set it to
 Automatic to use the device's own density.
@@ -526,7 +547,7 @@ Automatic to use the device's own density.
 |---|---|---|---|
 | Automatic | 1.3.0 | On | Uses the device density, which the row shows. |
 | DPI | 1.3.0 | device density | A typed value, with S, M, L and XL presets and an animated preview of the result. |
-| Override minimum density floor | 3.5.0 | Off | Allows picking a high DPI that results in a canvas smaller than Android Auto's standard 748x450 dp minimum floor (or below 730 dp in portrait orientation where Google Maps might ignore touches). |
+| Use anyway / Use recommended | 3.5.0 | Off | A button that shows when Android Auto's minimum canvas of 748x450 dp would change the DPI you picked. In portrait the limit is 730 dp, because Google Maps can ignore touches below it. **Use anyway** sends your value as picked. The button then reads **Use recommended**, which goes back to the adjusted value. |
 
 The screen warns in red when the resolution you chose is higher than your panel, naming the
 resolution it is actually limited to and confirming that the DPI is calculated for that.
@@ -559,32 +580,47 @@ Reached from *Settings, Theming*. Applied immediately, no Save button.
 
 | Setting | Since | Shown when | Default | What it does |
 |---|---|---|---|---|
-| Background type | 3.3.0 | always | Default (Classic Blue) | Default, Gradient, or Custom Image. |
+| Background Image | 3.3.0 | always | Default (Classic Blue) | Default (Classic Blue), Gradient, or Custom Image. |
 | Choose Image / Reset to Default | 3.3.0 | type is Custom Image | none | Picks a JPG, PNG or WebP from storage, or reverts to the built-in background. |
-| Background at Night | 3.3.0 | always | Dim (50%) | How the home background behaves in dark mode: Dim, Pure Black (OLED), or Unchanged. |
+| Background at Night | 3.3.0 | always | Dim (50%) | How the home background behaves in dark mode: Dim (50%), Pure Black (OLED), or Unchanged. |
+| Panel opacity | 4.0.0 | always | 100% | How opaque the panels, tiles and buttons of the home screen are, 0 to 100 percent in steps of 5. Lower it to let a background image show through. Text and icons stay solid. |
 
-## Button Colors and Gradients
+## Connection Colors
 
-| Setting | Since | Default | What it does |
-|---|---|---|---|
-| Self Mode / USB / WiFi / Settings Button | 3.3.0 | built-in gradients | A custom colour for each of the four home screen buttons. |
-| Switch to monochrome at night | 3.3.0 | Off | Turns the coloured buttons subtle grey in dark mode, to cut glare while driving. |
-| Set all buttons to monochrome | 3.3.0 | — | Sets all four to grey at once. |
-| Reset All Button Colors | 3.3.0 | — | Back to the built-in gradients. |
+The main button wears the color of its connection. So does a bar tile while it connects or is
+connected.
+
+| Setting | Since | Shown when | Default | What it does |
+|---|---|---|---|---|
+| Self Mode Button | 3.3.0 | Self Mode selected | built-in gradient | A custom colour for the Self Mode button. |
+| USB Button | 3.3.0 | USB selected | built-in gradient | A custom colour for the USB button. |
+| WiFi Button | 3.3.0 | WiFi selected | built-in gradient | A custom colour for the WiFi button. |
+| Switch to monochrome at night | 3.3.0 | always | Off | Turns the coloured buttons subtle grey in dark mode, to cut glare while driving. |
+| Set all buttons to monochrome | 3.3.0 | always | — | Sets all the buttons to grey at once. |
+| Reset All Button Colors | 3.3.0 | always | — | Back to the built-in gradients. |
 
 ## Button Size
 
 | Setting | Since | Default | What it does |
 |---|---|---|---|
-| Button Size | 3.3.0 | 100% | Scales the four home buttons, 60 to 120 percent, with a full-screen live preview while you drag. |
+| Button Size | 3.3.0 | 100% | Scales the side bar tiles and the favorite apps, 60 to 120 percent, with a full-screen live preview while you drag. On a short screen the bar shrinks its tiles so they all fit. |
 | Reset Button Size | 3.3.0 | — | Back to 100 percent. |
 
-## UI Scale
+## Home screen content
 
 | Setting | Since | Default | What it does |
 |---|---|---|---|
-| UI Scale | 3.4.0 | 100% | Fine-tunes the overall interface and typography scale (100% to 150%) across menus, dialogs, and settings. Moved from General in 3.4.0. |
-| Reset UI Scale | 3.4.0 | — | Reverts UI Scale to 100 percent. |
+| Favorite apps on the home screen | 4.0.0 | On | Shows your favorite apps under the main button, when Open Headunit is your launcher. Off hides them and keeps them. |
+| Widgets on the home screen | 4.0.0 | follows the favorite apps row until you first save it | Shows your widgets, their pages and the Add widget tile, when Open Headunit is your launcher. Off hides them and keeps them. |
+| Date and time on the home screen | 4.0.0 | Off | Shows the time and today's date at the top of the main button. |
+| GPS speed on the home screen | 4.0.0 | Off | Shows the speed that this unit's GPS reports, in km/h. It asks for the location permission. |
+
+## Display & text size
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| Display & text size: Home screen, Settings screen | 3.4.0 | 100% each | Scales text, menus and layout elements across the app, 100 to 150 percent in steps of 10. One dialog holds the sliders. A change to the Settings screen reloads it. |
+| Display & text size: Exit dialog | 4.0.0 | 100% | Scales the exit dialog that shows over the projection, 100 to 150 percent in steps of 10. |
 
 ---
 
@@ -603,6 +639,47 @@ for their own steering wheel and panel keys: 23 broadcast actions across about 1
 FlyAudio/C3, IKeyClick, Eryanet/Eonon, BZ/Joying, Tencent QQMusicCar, Kuwo), plus a separate
 root-based channel for FYT UIS787x and UIS786x units. Those need no configuration; they are matched
 automatically.
+
+---
+
+# Gestures
+
+Reached from *Settings, Input Settings*. Applied immediately, no Save button. The toolbar has a
+Reset, which also resets the night overlay rows below, and a (?) that explains the screen.
+
+Two fingers at the left or right edge of the screen start a gesture. Two fingers anywhere else go
+to Android Auto. If edge swipes do not work, set the system to 3-button navigation. Each gesture
+picks one action: Disabled, Exit dialog, Toggle full screen, Night overlay, or Dim screen.
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| Two-finger gesture from the left | 4.0.0 | Exit dialog | Put two fingers on the screen, with the first one inside the left edge zone, then swipe toward the middle. |
+| Two-finger gesture from the right | 4.0.0 | Toggle full screen | The same swipe from the right edge. |
+| Two-finger swipe down | 4.0.0 | Disabled | Swipe down with two fingers, anywhere on the screen. While this gesture is set, every touch can reach Android Auto up to 0.15 seconds later, because the app waits to see if a second finger lands. |
+| Two-finger tap on the left edge | 4.0.0 | Dim screen | Tap with two fingers, with the first one inside the left edge zone. Lift both fingers within 0.3 seconds, and do not move them. |
+| Two-finger tap on the right edge | 4.0.0 | Night overlay | The same tap on the right edge. |
+| Two-finger long press | 4.0.0 | Disabled | Hold two fingers still, with the first one inside the left or right edge zone. |
+| Edge zone width | 4.0.0 | Normal | Narrow, Normal or Wide. Sets how far the edge zones reach into the screen. A wide zone makes gestures easier to start. A narrow zone leaves more of the screen to Android Auto. |
+
+---
+
+# Night overlay
+
+Reached from *Settings, Input Settings, Gestures*. These rows sit at the end of the Gestures screen,
+under the header **Night overlay and dimmer**. Applied immediately, no Save button.
+
+A gesture set to **Night overlay** opens a dark screen with a few lines of text, and a tap returns to
+the projection. A gesture set to **Dim screen** turns the dimmer on and off. Touches still reach
+Android Auto while the dimmer is on. A new session starts with the dimmer off.
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| Night overlay text size | 4.0.0 | Normal | Small, Normal or Large. |
+| Night overlay background | 4.0.0 | Black | Black or Dark gray. The color behind the text. |
+| Show the clock | 4.0.0 | On | Shows the time on the night overlay. |
+| Show navigation | 4.0.0 | On | Shows the next turn on the night overlay. The line shows only while Android Auto sends route guidance. |
+| Show the playing track | 4.0.0 | On | Shows the playing track on the night overlay. The line shows only while the phone plays a track and sends its title or artist. |
+| Dimmer opacity | 4.0.0 | 50% | How dark the dimmer makes the screen, 10 to 90 percent in steps of 10. |
 
 ---
 
@@ -626,12 +703,12 @@ Not reachable from the Settings screen. This is the sheet you pull up during an 
 session, for the things worth changing without disconnecting. Every change here applies
 immediately.
 
-**Audio:** Audio Volume Offset, Audio Latency Multiplier, Audio Queue Capacity.
+**Audio:** AAudio output, Audio Volume Offset, Audio Latency Multiplier, Audio Queue Capacity.
 
-**Graphic:** Dark Mode (Android Auto), Screen orientation, Screen mode, Stretch to fill screen,
-HUD Mode, View mode, Show FPS Counter.
+**Graphics:** Dark Mode (Android Auto), Screen orientation, Screen mode, Video fit, HUD Mode,
+View mode, Show Performance Overlay.
 
-**Automation:** Disable Video-Lock (Fake Speed), Close app on disconnect, Export Logs.
+**Automation:** Close app on disconnect, Export Logs.
 
 Each is the same setting described in its own section above, and changing it here changes it
 everywhere.
@@ -642,16 +719,76 @@ everywhere.
 
 Reached from *Settings, Debug*. Has a Save button.
 
-Configures the real-time telemetry overlay displayed during projection.
+Configures the real-time telemetry overlay displayed during projection. The line rows and the position row
+are greyed out while the master switch is off.
 
 | Setting | Since | Default | What it does |
 |---|---|---|---|
 | Show Performance Overlay | 3.4.0 | Off | Master switch to show or hide the overlay. |
-| Overlay Position | 3.4.0 | Left | Sits in the top-left or top-right corner. |
 | FPS | 3.5.0 | On | Displays real-time decoding and rendering frame rate. |
-| CPU | 3.5.0 | On | Displays application and system processor utilization. |
-| Temperature | 3.5.0 | On | Displays device temperature telemetry (TEMP). |
-| Frame age | 3.5.0 | On | Displays render latency / age delta of frames from decoder to screen (FRAME). |
+| CPU | 3.5.0 | On | Displays the processor load of this app and of the whole unit. |
+| Temperature | 3.5.0 | On | Displays the hottest temperature sensor on this unit. |
+| Frame age | 3.5.0 | On | Displays the time since the last frame showed on the screen. |
+| Battery | 4.0.0 | Off | Displays the battery level. A + shows that the unit is plugged in. |
+| Free memory | 4.0.0 | Off | Displays the free memory of this unit. |
+| WiFi signal | 4.0.0 | Off | Displays the signal of the WiFi network this unit joined, in dBm. |
+| Performance overlay position | 3.4.0 | Left | Puts the readings box in the top left or top right corner of the picture. Move it if a bar on this unit's screen covers that corner. |
+
+---
+
+# Bluetooth relay (ESP32)
+
+Reached from *Settings, Wireless Connection, Bluetooth*. The row shows only when **ESP32 relay
+board** is the chosen *Bluetooth your phone pairs with*. Applied immediately, no Save button. It
+needs Native mode and Android 6.0 or newer.
+
+The relay is an original ESP32 with Classic Bluetooth, flashed with the relay firmware made for this
+app. The phone pairs with the board instead of this unit, and this unit talks to the board over BLE.
+The WiFi half of Native stays the same. See [Wireless](Wireless) for the board, the firmware and the
+pairing steps.
+
+| Setting | Since | Shown when | Default | What it does |
+|---|---|---|---|---|
+| Use Bluetooth relay | 4.0.0 | always | Off | Carries the Native AA Bluetooth handshake through the ESP32 board. Off keeps the saved board but blocks scan, pairing and the relay session. |
+| Scan | 4.0.0 | always | — | Looks for `OpenHU-BT-Relay-Setup`. Greyed out while the relay is off. Tap a board in the list to save it. Saving a board also opens the phone pairing window. |
+| Pair phone | 4.0.0 | relay is on and a board is saved | — | Opens the Classic pairing window for 120 seconds, with PIN 0000. Use it if pairing went wrong. |
+| End Android Auto when the Bluetooth relay disconnects | 4.0.0 | always | Off | Ends the session if the relay misses two health checks in a row. The unit sends a health check every 2 seconds. |
+| Remove Bluetooth relay | 4.0.0 | relay is on and a board is saved | — | Clears the saved board. |
+
+The screen also shows the saved board and a status line: Not connected, Connecting, Connected, a
+pairing prompt, or Failed.
+
+---
+
+# Pause automatic Wi-Fi searches
+
+Reached from *Settings, Wireless Connection*. Applied immediately, no Save button. The row shows on
+Android 8.0 and newer.
+
+Android scans for Wi-Fi networks by itself. A scan can take the radio off the channel of the
+Wi-Fi Direct group and stutter the picture. This screen pauses those scans during a Native wireless
+connection and gives them back when the connection ends. It needs Shizuku. The screen walks you
+through the steps: install Shizuku, start its service, and allow Open Headunit. It has a separate
+start button for supported FYT units. [Wireless](Wireless) has the detail for each Android version.
+
+| Setting | Since | Default | What it does |
+|---|---|---|---|
+| Pause during wireless connections | 4.0.0 | Off | Pauses the automatic searches while a Native wireless connection runs. |
+
+---
+
+# Device-Specific Settings
+
+Reached from *Settings, More Features*. Applied immediately, no Save button. It shows on the
+Advanced tab only.
+
+Some head unit models need a fix that other models do not. Choose the model first. The screen then
+lists the fixes for that model.
+
+| Setting | Since | Shown when | Default | What it does |
+|---|---|---|---|---|
+| Head unit model | 4.0.0 | always | Not selected | Choose this unit's model if it is in the list: Not selected or Adayo (Haval). Keep Not selected if your model is not listed. |
+| Pause Android Auto projection on Reverse gear | 4.0.0 | Adayo (Haval) is chosen | Off | While the car is in Reverse, the app releases Android Auto video focus so the rear camera can show. The projection comes back when Reverse ends. The row can be turned on only where the app can reach the unit's MCU. Otherwise the screen says that MCU access is unavailable. |
 
 ---
 
@@ -662,9 +799,11 @@ Not settings, but the two things people look for on this page.
 Picture-in-Picture works on Android 8.0 and newer, and keeps Android Auto in a small window while
 you use something else, such as the car's own radio app.
 
-The exit dialog is raised by the Back button or a two-finger swipe in from the left edge, and
-offers:
+The Back button or a two-finger gesture raises the exit dialog. By default the gesture swipes in from
+the left edge. You can change it under Gestures. The dialog offers:
 * **Stop Connection** (ends session cleanly)
-* **End Session, Stay Ready** (ends projection session but keeps WiFi Direct group alive so the phone can reconnect automatically)
-* **Enter PiP** (switches to Picture-in-Picture window)
+* **End session, stay ready** (native wireless with a WiFi Direct group only; ends the projection session but keeps the WiFi Direct group alive so the phone can reconnect automatically)
+* **Picture-in-Picture** (switches to a Picture-in-Picture window; not shown when this app is the home app)
 * **Move to Background** (minimizes app to background)
+* **Quick Settings** (opens the Quick Settings sheet; not shown when this app is the home app)
+* **Switch Phone** (native wireless without an external Bluetooth module only)
