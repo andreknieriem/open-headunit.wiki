@@ -27,7 +27,8 @@ A dedicated hardware USB Wireless Android Auto Dongle plugged into your headunit
 Open Headunit implements the native Android Auto wireless handshake protocol directly.
 * Supports **Wi-Fi Direct (P2P)** for direct peer-to-peer connection without an external network.
 * Supports **Headunit Hotspot** mode where the headunit acts as the AP.
-* Configure in Open Headunit Settings under **Android Auto Mode** -> **Native Mode**.
+* Configure in Open Headunit Settings under **Wireless Connection** -> **Wireless Mode** -> **Native**.
+* Starts over Bluetooth, then moves to WiFi. See [Native Mode Bluetooth Routes](#native-mode-bluetooth-routes) for units with a separate Bluetooth module or a relay.
 
 ### 3. Headunit Server (Developer Mode - Required for Self-Mode on AA 17.4+)
 Uses the built-in Android Auto developer server running on the phone (or on the headunit itself for Self-Mode).
@@ -57,7 +58,7 @@ Re-enabling this receiver restores the previous wireless startup flow on affecte
 
 ---
 
-## Native Mode Options
+## Native Mode Bluetooth Routes
 
 ### Bluetooth your phone pairs with
 
@@ -67,14 +68,96 @@ Native Mode first reaches the phone over Bluetooth, then moves to WiFi. Some uni
 | :--- | :--- |
 | **Detect automatically** | The default. The app picks the route. |
 | **This unit's own Bluetooth** | The phone is paired with the Android Bluetooth of this unit. |
-| **Car Bluetooth module (ZLink)** | The unit has a ZJ/ZLink Bluetooth service. Experimental. |
-| **Car Bluetooth module (ZJ)** | The module carries the handshake over `/dev/socket/zj_bt_socket`, as on some Unisoc units. |
+| **Car Bluetooth module (ZLink)** | The unit has a ZJ/ZLink Bluetooth service. Experimental. See below. |
+| **Car Bluetooth module (ZJ)** | The module carries the handshake over `/dev/socket/zj_bt_socket`, as on some Unisoc units. See below. |
 | **Car Bluetooth module (FYT BLINK)** | An FYT unit with a separate module, such as DUDUAUTO on DUDUOS. See below. |
 | **ESP32 relay board** | The phone pairs with an ESP32 relay instead of this unit. See below. |
 
 The row offers only the choices this unit can use. **This unit's own Bluetooth** appears only where a module is detected, because without one **Detect automatically** already means that.
 
-### Optional automatic Wi-Fi scan pause
+HCT units have no choice of their own, because the app uses that route by itself. See below.
+
+### ZLink Bluetooth module (experimental)
+On some units the phone pairs with a separate Bluetooth chip, not the one Android shows to apps. A ZJ/ZLink service runs that chip. Native Mode can send its handshake through the service, on `127.0.0.1:3152`.
+
+Requirements:
+- A unit with a ZJ/ZLink Bluetooth service that answers on that port. Some units with the same hardware reach their module another way and have nothing listening there, so this route cannot help them.
+- The phone paired with the module. Pairing, connection priority and driver selection stay with the module.
+
+Setup:
+1. Run **Test the head unit's Bluetooth module**. The test takes about two minutes and shows each stage on its row. **Watch** only starts and monitors the module. **Wake and watch** also asks the module to connect to the phone.
+2. If the test finds nothing listening, this route cannot help on your unit. Use USB or another WiFi mode.
+3. If the module answers, keep **Detect automatically**, which takes this route by itself. Choose **Car Bluetooth module (ZLink)** only for a slow or intermittent service.
+4. Export the log either way.
+
+The test can change the module's Bluetooth state. On a unit that is only a candidate for this route, the forced choice removes the fallback to Android Bluetooth. This route is not offered on FYT module units.
+
+### ZJ Bluetooth socket
+Some Unisoc units have no service on port 3152. Their ZJ module carries the handshake over a local socket, `/dev/socket/zj_bt_socket`.
+
+The app uses this route by itself when that socket accepts a connection, so most units need no setup. A ZLink service that answers and the HCT route both rank above it. Choose **Car Bluetooth module (ZJ)** only if your unit has the socket and the app does not see it.
+
+### FYT external Bluetooth module transport (experimental)
+On FYT units where the phone pairs for calls with a separate Bluetooth module (for example **DUDUAUTO** on DUDUOS), Native Mode can carry its Android Auto Bluetooth handshake through `/dev/auto_serial`, the relay the stock Car Link app (`com.syu.carlink`) uses, while calls remain on the module and the vehicle microphone/speakers. Tested so far only on DUDUOS with a BLINK module.
+
+Requirements:
+- An FYT unit that exposes `/dev/auto_serial` (Car Link's external-module backend, `sys.fyt.bluetooth_type` above zero).
+- Nothing extra where the node is app-openable, as it is for the stock Car Link. Where it is not (node mode or SELinux), root access for Open Headunit, used as a fallback.
+- The stock `com.syu.carlink` package disabled, because two readers on the same terminal split protocol messages.
+- The phone paired with the module; pairing and phone priority remain managed by the module.
+
+Setup:
+1. Disable the stock client: `adb shell pm disable-user --user 0 com.syu.carlink` (prefix with `su -c` if the shell refuses).
+2. In Open Headunit, select **Native Mode** and set **Bluetooth your phone pairs with** to **Car Bluetooth module (FYT BLINK)**.
+3. Keep the phone paired with the module and connect normally.
+
+On a detected FYT module unit with another Bluetooth chosen, Native Mode refuses to start and names this setting, instead of listening on a radio the phone is not paired with. If the channel cannot be opened (Car Link still enabled or running, or the node not app-openable and root denied), the reason is shown on screen and retried with a growing delay.
+
+Android Bluetooth driver selection, preferred-phone and wake-list controls are intentionally hidden on this route because Android cannot see or dial phones bonded to the external module. To roll back, choose another Bluetooth in that row and re-enable the stock client with `adb shell pm enable com.syu.carlink` (prefix with `su -c` if needed).
+
+### HCT Bluetooth service
+On units with a verified HCT Bluetooth service, Native Mode runs through that service, without root. The app detects it by itself, so this route has no row of its own.
+
+Pair the phone in the head unit's own Bluetooth app, then select it in Open Headunit. If Bluetooth is already connected, the app waits for the head unit to open Android Auto, and it does not restart an active call or connection.
+
+### Bluetooth Relay (ESP32 Classic BT relay)
+
+Native Mode can route the Android Auto Bluetooth handshake through an original ESP32 acting as a classic Bluetooth RFCOMM relay. Phone traffic uses RFCOMM; the head unit uses BLE GATT write / indicate. The ESP32 does not parse Android Auto (WPP) payloads; WifiStart / WifiInfo and the rest of the handshake remain on the head unit.
+
+Firmware, prebuilt binaries, and flashing: [aa-native-bt-broker-for-openheadunit](https://github.com/kendrickkim/aa-native-bt-broker-for-openheadunit) ([v1.0.0](https://github.com/kendrickkim/aa-native-bt-broker-for-openheadunit/releases/tag/v1.0.0)).
+
+Requirements:
+- Original ESP32 with Bluetooth Classic. ESP32-S2 / S3 / C3 / C6 lack Classic BT and are unsupported.
+- Head unit on Android 6.0 (API 23)+. Below API 23 the Bluetooth relay settings row is not shown.
+- Wireless connection mode: **Native**.
+
+Bonding topology (required):
+- Head unit bonds to the ESP32 BLE advertiser `OpenHU-BT-Relay-Setup` (address stored under Settings → Bluetooth relay). The head unit does not Classic-bond to the phone on this path.
+- Phone Classic-bonds to the ESP32 `OpenHU-BT-Relay`(PIN `0000`).
+- Cached Bluetooth names may lag after a re-configuration; delete the entry and rescan.
+
+Settings:
+- Enable **Use Bluetooth relay** under **Settings → Bluetooth relay (ESP32)**, then scan and select the relay.
+- Disabling the switch retains the saved relay address but returns Native Mode to the normal Bluetooth driver path.
+
+Setup (sequence is mandatory; BLE relay selection must precede phone Classic pairing):
+
+1. On the phone, remove the head unit from the Bluetooth bond list, then remove any existing `OpenHU-BT-Relay` entry.
+2. Power the ESP32. On the head unit open **Settings → Bluetooth relay (ESP32)**, enable the relay, **Scan**, and select `OpenHU-BT-Relay-Setup`. Selection stores the relay and opens a 120 s Classic discoverable window (status: pair `OpenHU-BT-Relay`, PIN `0000`).
+3. On the phone, pair `OpenHU-BT-Relay` (PIN `0000` if prompted). Confirm paired / connected status on the head unit.
+4. Start Android Auto under Native Mode. Wake / dial toward the phone is issued through the relay.
+
+HFP behaviour: after initial pairing the relay drops HFP. A transient phone-side “Bluetooth failed” indication at that point is expected. On each Native AA start the relay briefly re-enables HFP to deliver connection parameters, then disables it again. The window is handshake-only and is not intended to carry ongoing calls.
+
+Troubleshooting:
+
+| Symptom | Action |
+|---|---|
+| Discoverable window expired before Classic pairing | **Settings → Bluetooth relay (ESP32) → Pair phone** reopens the 120 s window. |
+| BLE scan empty | Reset the ESP32 and scan again. |
+| Android Auto does not start | Ensure the phone has no remaining bond to the head unit. |
+
+## Optional automatic Wi-Fi scan pause
 
 In advanced settings → **Wireless Connection** → **Pause automatic Wi-Fi searches**, enable
 **Pause during wireless connections**. It is off by default and applies immediately. The setup
@@ -121,60 +204,7 @@ accepts the enable request. On paths with readable state, if searches are re-ena
 the app leaves them enabled for that connection instead of repeatedly forcing them off. Other apps' explicit scans, Wi-Fi Direct discovery and firmware roaming are outside
 this control; this option cannot promise to eliminate every radio interruption.
 
-### FYT external Bluetooth module transport (experimental)
-On FYT units where the phone pairs for calls with a separate Bluetooth module (for example **DUDUAUTO** on DUDUOS), Native Mode can carry its Android Auto Bluetooth handshake through `/dev/auto_serial`, the relay the stock Car Link app (`com.syu.carlink`) uses, while calls remain on the module and the vehicle microphone/speakers. Tested so far only on DUDUOS with a BLINK module.
-
-Requirements:
-- An FYT unit that exposes `/dev/auto_serial` (Car Link's external-module backend, `sys.fyt.bluetooth_type` above zero).
-- Nothing extra where the node is app-openable, as it is for the stock Car Link. Where it is not (node mode or SELinux), root access for Open Headunit, used as a fallback.
-- The stock `com.syu.carlink` package disabled, because two readers on the same terminal split protocol messages.
-- The phone paired with the module; pairing and phone priority remain managed by the module.
-
-Setup:
-1. Disable the stock client: `adb shell pm disable-user --user 0 com.syu.carlink` (prefix with `su -c` if the shell refuses).
-2. In Open Headunit, select **Native Mode** and set **Bluetooth your phone pairs with** to **Car Bluetooth module (FYT BLINK)**.
-3. Keep the phone paired with the module and connect normally.
-
-On a detected FYT module unit with another Bluetooth chosen, Native Mode refuses to start and names this setting, instead of listening on a radio the phone is not paired with. If the channel cannot be opened (Car Link still enabled or running, or the node not app-openable and root denied), the reason is shown on screen and retried with a growing delay.
-
-Android Bluetooth driver selection, preferred-phone and wake-list controls are intentionally hidden on this route because Android cannot see or dial phones bonded to the external module. To roll back, choose another Bluetooth in that row and re-enable the stock client with `adb shell pm enable com.syu.carlink` (prefix with `su -c` if needed).
-
-### Bluetooth Relay (ESP32 Classic BT relay)
-
-Native Mode can route the Android Auto Bluetooth handshake through an original ESP32 acting as a classic Bluetooth RFCOMM relay. Phone traffic uses RFCOMM; the head unit uses BLE GATT write / indicate. The ESP32 does not parse Android Auto (WPP) payloads; WifiStart / WifiInfo and the rest of the handshake remain on the head unit.
-
-Firmware, prebuilt binaries, and flashing: [aa-native-bt-broker-for-openheadunit](https://github.com/kendrickkim/aa-native-bt-broker-for-openheadunit) ([v1.0.0](https://github.com/kendrickkim/aa-native-bt-broker-for-openheadunit/releases/tag/v1.0.0)).
-
-Requirements:
-- Original ESP32 with Bluetooth Classic. ESP32-S2 / S3 / C3 / C6 lack Classic BT and are unsupported.
-- Head unit on Android 6.0 (API 23)+. Below API 23 the Bluetooth relay settings row is not shown.
-- Wireless connection mode: **Native**.
-
-Bonding topology (required):
-- Head unit bonds to the ESP32 BLE advertiser `OpenHU-BT-Relay-Setup` (address stored under Settings → Bluetooth relay). The head unit does not Classic-bond to the phone on this path.
-- Phone Classic-bonds to the ESP32 `OpenHU-BT-Relay`(PIN `0000`).
-- Cached Bluetooth names may lag after a re-configuration; delete the entry and rescan.
-
-Settings:
-- Enable **Use Bluetooth relay** under **Settings → Bluetooth relay (ESP32)**, then scan and select the relay.
-- Disabling the switch retains the saved relay address but returns Native Mode to the normal Bluetooth driver path.
-
-Setup (sequence is mandatory; BLE relay selection must precede phone Classic pairing):
-
-1. On the phone, remove the head unit from the Bluetooth bond list, then remove any existing `OpenHU-BT-Relay` entry.
-2. Power the ESP32. On the head unit open **Settings → Bluetooth relay (ESP32)**, enable the relay, **Scan**, and select `OpenHU-BT-Relay-Setup`. Selection stores the relay and opens a 120 s Classic discoverable window (status: pair `OpenHU-BT-Relay`, PIN `0000`).
-3. On the phone, pair `OpenHU-BT-Relay` (PIN `0000` if prompted). Confirm paired / connected status on the head unit.
-4. Start Android Auto under Native Mode. Wake / dial toward the phone is issued through the relay.
-
-HFP behaviour: after initial pairing the relay drops HFP. A transient phone-side “Bluetooth failed” indication at that point is expected. On each Native AA start the relay briefly re-enables HFP to deliver connection parameters, then disables it again. The window is handshake-only and is not intended to carry ongoing calls.
-
-Troubleshooting:
-
-| Symptom | Action |
-|---|---|
-| Discoverable window expired before Classic pairing | **Settings → Bluetooth relay (ESP32) → Pair phone** reopens the 120 s window. |
-| BLE scan empty | Reset the ESP32 and scan again. |
-| Android Auto does not start | Ensure the phone has no remaining bond to the head unit. |
+---
 
 ## Technical Details: Android Auto Developer Mode
 To use the **Headunit Server**, enable the native developer server on your phone:
