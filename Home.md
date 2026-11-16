@@ -6,7 +6,7 @@ Open Headunit is an open-source Android Auto head unit emulator for Android.
 
 ## Documentation
 
-*   **[Installation & Setup](Wireless)**: Learn how to connect wirelessly or via USB. **(Updated for v.3.1.0 with Native USB Driver!)**
+*   **[Installation & Setup](Wireless)**: Learn how to connect wirelessly or via USB.
 *   **[Changelog](Changelog)**: See what's new in the latest versions.
 *   **[Supported Hardware](Supported-Hardware)**: Optimal settings for different chipsets (MTK, Rockchip, etc.).
 *   **[Automation Guide](Automation)**: Autostart with Tasker, MacroDroid and Intents.
