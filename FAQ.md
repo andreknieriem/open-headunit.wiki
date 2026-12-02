@@ -8,6 +8,9 @@
 **Q: Which Android versions are supported?**
 **A:** The app requires a Head Unit running Android 4.1 (Jelly Bean) or higher. For best performance, Android 9.0+ is recommended.
 
+**Q: Does this work with Apple CarPlay?**
+**A:** Yes. Open Headunit supports Apple CarPlay via USB CarPlay dongles as well as Native Wired USB and Native Wireless CarPlay (experimental, requires a user-supplied MFi identity). See the [Apple CarPlay](CarPlay) guide for details and troubleshooting.
+
 ## Setup & Configuration
 
 **Q: How do I hide the status bar?**
