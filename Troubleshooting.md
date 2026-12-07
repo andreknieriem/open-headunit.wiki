@@ -40,6 +40,12 @@ If your wireless connection is established but drops after a few seconds or minu
     *   "Network acceleration"
     *   "Avoid poor connections"
 
+### Slow or Unreliable Initial Native Wireless (Wi-Fi Direct) Connection
+If Native AA takes a long time to connect when starting the car or after a short stop, stale profiles and competing links are often the cause:
+*   **Clear old Android Auto car profiles:** On your phone, open Android Auto settings → **Previously connected cars** and remove old or duplicate head unit profiles, then pair fresh. Android Auto caches Wi-Fi Direct credentials and capabilities per car profile, so stale entries can delay or block handshakes.
+*   **Disable Bluetooth Media Audio (A2DP) on both sides:** After pairing Bluetooth, turn off **Media audio** in both the phone's and the head unit's Bluetooth settings for that device (keep **Phone calls / HFP** on if needed). This prevents music from routing silently to A2DP while Android Auto Audio Sink is active.
+*   **Remove unused Bluetooth devices and saved Wi-Fi networks:** Forgetting old paired Bluetooth devices and unused Wi-Fi networks reduces background scanning/roaming interference during Wi-Fi Direct setup and keeps Native AA focused on your actual phone.
+
 ## Audio Issues
 
 ### Audio stays on the Phone
