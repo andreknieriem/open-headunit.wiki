@@ -1,8 +1,8 @@
 # Welcome to Open Headunit
 
-Open Headunit is an open-source Android Auto head unit emulator for Android.
+Open Headunit is an open-source Android Auto and Apple CarPlay (experimental) head unit receiver for Android.
 
-**Latest Version: v.4.1.0**
+**Latest Version: v.4.1.0 (Beta: v.4.2.0-beta2)**
 
 ## Documentation
 
@@ -19,4 +19,4 @@ Open Headunit is an open-source Android Auto head unit emulator for Android.
 
 ## About the Project
 
-This project is a revival and modernization of the classic Headunit app, aiming to support modern Android versions, wireless Android Auto, and improved hardware compatibility (supports Android 4.1+ / SDK 16).
+This project is a revival and modernization of the classic Headunit app, aiming to support modern Android versions, wireless Android Auto, Apple CarPlay (experimental), and improved hardware compatibility (supports Android 4.1+ / SDK 16).
