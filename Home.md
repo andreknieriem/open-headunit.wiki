@@ -2,7 +2,7 @@
 
 Open Headunit is an open-source Android Auto and Apple CarPlay (experimental) head unit receiver for Android.
 
-**Latest Version: v.4.1.0 (Beta: v.4.2.0-beta2)**
+**Latest Version: v.4.2.0**
 
 ## Documentation
 
